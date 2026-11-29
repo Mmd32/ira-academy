@@ -43,23 +43,21 @@ function Scene3D({ fallback }: { fallback: string }) {
         className="preserve-3d relative h-full w-full"
         style={reduced ? undefined : { rotateX, rotateY }}
       >
-        {/* Defined circular backdrop for the academy logo */}
+        {/* Subtle glow behind logo — no visible background fill */}
         <div
-          className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/35 sm:h-[320px] sm:w-[320px]"
+          className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
-            transform: 'translate(-50%,-50%) translateZ(0px)',
+            transform: 'translate(-50%,-50%) translateZ(-40px)',
             background:
-              'radial-gradient(circle at 35% 35%, rgba(194,165,108,0.22) 0%, rgba(16,24,56,0.85) 60%, rgba(10,17,40,0.95) 100%)',
-            boxShadow:
-              '0 0 45px rgba(194,165,108,0.15), inset 0 0 30px rgba(194,165,108,0.1)',
+              'radial-gradient(circle, rgba(194,165,108,0.18) 0%, rgba(61,85,184,0.14) 45%, transparent 70%)',
           }}
         />
-        {/* Subtle decorative outer ring */}
+        {/* Single gold ring */}
         <div
-          className="absolute left-1/2 top-1/2 h-[305px] w-[305px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-gold/25 sm:h-[350px] sm:w-[350px]"
+          className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/40 sm:h-[350px] sm:w-[350px]"
           style={{ transform: 'translate(-50%,-50%) translateZ(10px)' }}
         />
-        <div className="absolute inset-10 sm:inset-9" style={{ transform: 'translateZ(50px)' }}>
+        <div className="absolute inset-10 sm:inset-8" style={{ transform: 'translateZ(50px)' }}>
           <Emblem3D fallback={fallback} />
         </div>
       </motion.div>
