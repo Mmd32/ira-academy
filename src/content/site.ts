@@ -11,7 +11,7 @@ export const site = {
   email: 'info@academyretailiran.com',
   instagram: '@academyretailiran',
   /** Full profile URL. Empty hides the icon. */
-  linkedin: 'https://www.linkedin.com/company/iran-retail-academy/',
+  linkedin: 'https://www.linkedin.com/company/Academy-Retail-Iran/',
   address: 'تهران، خیابان ولیعصر، بالاتر از چهارراه پارک وی، شماره ۲۷۸۸، طبقه ۷',
   /** Shown under the logo in the footer. */
   footerText:
