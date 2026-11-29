@@ -111,7 +111,7 @@ export function RegisterForm({
               setProgramId(e.target.value);
               touched();
             }}
-            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-sm outline-none focus:border-brand-400"
+            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-sm font-medium text-ink outline-none focus:border-brand-400"
           >
             <option value="">انتخاب برنامه‌ی آموزشی…</option>
             {programs.map((p) => (
@@ -132,7 +132,7 @@ export function RegisterForm({
               setName(e.target.value);
               touched();
             }}
-            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-sm outline-none focus:border-brand-400"
+            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-sm font-medium text-ink outline-none focus:border-brand-400 placeholder:text-ink-mute"
           />
           </label>
           <label className="block">
@@ -148,7 +148,7 @@ export function RegisterForm({
               touched();
             }}
             dir="ltr"
-            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-right text-sm outline-none focus:border-brand-400"
+            className="w-full rounded-full border border-line bg-paper px-4 py-3 text-right text-sm font-medium text-ink outline-none focus:border-brand-400 placeholder:text-ink-mute"
           />
           </label>
           <label className="block">
@@ -161,7 +161,7 @@ export function RegisterForm({
               setNote(e.target.value);
               touched();
             }}
-            className="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm outline-none focus:border-brand-400"
+            className="w-full rounded-2xl border border-line bg-paper px-4 py-3 text-sm font-medium text-ink outline-none focus:border-brand-400 placeholder:text-ink-mute"
           />
           </label>
           <button type="submit" disabled={state === 'busy'} className="btn-primary w-full disabled:opacity-60">

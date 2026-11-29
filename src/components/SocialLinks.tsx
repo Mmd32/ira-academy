@@ -46,12 +46,18 @@ export function socialLinks(site: Record<string, unknown>): Social[] {
   return links;
 }
 
-export function SocialLinks({ site }: { site: Record<string, unknown> }) {
+export function SocialLinks({
+  site,
+  className = 'mt-6',
+}: {
+  site: Record<string, unknown>;
+  className?: string;
+}) {
   const links = socialLinks(site);
   if (links.length === 0) return null;
 
   return (
-    <ul className="mt-6 flex items-center gap-3">
+    <ul className={`flex items-center gap-3 ${className}`}>
       {links.map((link) => (
         <li key={link.href}>
           <a

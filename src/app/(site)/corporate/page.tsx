@@ -108,7 +108,7 @@ export default function CorporatePage() {
           </Reveal>
 
           <Reveal>
-            <div className="rounded-3xl bg-white p-8 shadow-lift">
+            <div className="rounded-3xl bg-white p-8 text-ink shadow-lift">
               <h3 className="mb-6 text-lg font-extrabold text-ink">فرم درخواست</h3>
               <LeadForm
                 subject="درخواست آموزش سازمانی"

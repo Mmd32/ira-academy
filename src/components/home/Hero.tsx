@@ -43,43 +43,47 @@ function Scene3D({ fallback }: { fallback: string }) {
         className="preserve-3d relative h-full w-full"
         style={reduced ? undefined : { rotateX, rotateY }}
       >
+        {/* Defined circular backdrop for the academy logo */}
         <div
-          className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/35 sm:h-[320px] sm:w-[320px]"
           style={{
-            transform: 'translate(-50%,-50%) translateZ(-40px)',
+            transform: 'translate(-50%,-50%) translateZ(0px)',
             background:
-              'radial-gradient(circle, rgba(194,165,108,0.22) 0%, rgba(61,85,184,0.18) 45%, transparent 70%)',
+              'radial-gradient(circle at 35% 35%, rgba(194,165,108,0.22) 0%, rgba(16,24,56,0.85) 60%, rgba(10,17,40,0.95) 100%)',
+            boxShadow:
+              '0 0 45px rgba(194,165,108,0.15), inset 0 0 30px rgba(194,165,108,0.1)',
           }}
         />
+        {/* Subtle decorative outer ring */}
         <div
-          className="absolute left-1/2 top-1/2 h-[300px] w-[300px] rounded-full border border-gold/40 sm:h-[350px] sm:w-[350px]"
+          className="absolute left-1/2 top-1/2 h-[305px] w-[305px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-gold/25 sm:h-[350px] sm:w-[350px]"
           style={{ transform: 'translate(-50%,-50%) translateZ(10px)' }}
         />
-        <div className="absolute inset-8 sm:inset-6" style={{ transform: 'translateZ(50px)' }}>
+        <div className="absolute inset-10 sm:inset-9" style={{ transform: 'translateZ(50px)' }}>
           <Emblem3D fallback={fallback} />
         </div>
       </motion.div>
 
-      {/* Placed outside preserve-3d with z-20 so the rotating 3D emblem can never render in front of either card */}
+      {/* Symmetrical floating cards outside preserve-3d so they never get obscured */}
       <div className="pointer-events-none absolute inset-0 z-20">
-        {/* Top-right: Certificate card — nudged right to clear the rotating emblem */}
-        <div className="glass-navy pointer-events-auto absolute -right-5 top-2 flex w-36 animate-float-slow items-center gap-2 p-2.5 sm:-right-10 sm:w-40 sm:p-3 lg:-right-14">
+        {/* Top-right: Certificate card */}
+        <div className="glass-navy pointer-events-auto absolute -right-3 top-4 flex w-36 animate-float-slow items-center gap-2 p-2.5 sm:-right-8 sm:w-40 sm:p-3 sm:top-6 lg:-right-10">
           <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-xs text-gold-soft">
             ✓
           </div>
-          <div className="text-[10.5px] font-bold leading-4 text-white sm:text-[11px] sm:leading-5">
+          <div className="text-[10px] font-bold leading-4 text-white sm:text-[11px] sm:leading-5">
             مدرک تخصصی
             <br />
             آکادمی ریتیل ایران
           </div>
         </div>
 
-        {/* Bottom-left: Compact bullets + growth graph at bottom, nudged left to completely clear the logo */}
+        {/* Bottom-left: Compact bullets + centered growth graph at bottom */}
         <div
-          className="glass-navy pointer-events-auto absolute -left-5 bottom-1 w-auto max-w-[155px] animate-float-slow p-2.5 sm:-left-10 sm:max-w-[170px] sm:p-3 lg:-left-14"
+          className="glass-navy pointer-events-auto absolute -left-3 bottom-4 w-36 animate-float-slow p-2.5 sm:-left-8 sm:w-40 sm:p-3 sm:bottom-6 lg:-left-10"
           style={{ animationDelay: '1.2s' }}
         >
-          <ul className="space-y-1 text-[10px] font-semibold leading-snug text-white/90 sm:text-[10.5px]">
+          <ul className="space-y-1 text-[9.5px] font-semibold leading-tight text-white/90 sm:text-[10px]">
             <li className="flex items-center gap-1.5">
               <span className="h-1 w-1 shrink-0 rounded-full bg-gold-soft" />
               <span>افزایش کیفیت عملیات</span>
@@ -93,10 +97,10 @@ function Scene3D({ fallback }: { fallback: string }) {
               <span>افزایش رضایت مشتریان</span>
             </li>
           </ul>
-          {/* Growth bar chart at the bottom */}
-          <div className="mt-2 flex items-end gap-1">
+          {/* Centered growth bar chart */}
+          <div className="mt-2.5 flex items-end justify-center gap-1">
             {[6, 9, 8, 12, 16, 20].map((h, i) => (
-              <div key={i} className="w-1.5 rounded-xs bg-gold/75 sm:w-2" style={{ height: h }} />
+              <div key={i} className="w-1.5 rounded-xs bg-gold/80 sm:w-2" style={{ height: h }} />
             ))}
           </div>
         </div>
@@ -181,6 +185,8 @@ function SlideVisual({ slide }: { slide: HeroSlide }) {
 
 /** The stats strip under the hero. Flip to true to bring it back. */
 const SHOW_STATS = false;
+/** Slider pagination & arrow controls. Turned off until more slides are added. */
+const SHOW_SLIDER_CONTROLS = false;
 
 export function Hero({
   slides: heroSlides,
@@ -256,15 +262,15 @@ export function Hero({
                   {slide.lead}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
-                  {/* Matched widths, so the two labels sit centred against each other. */}
-                  <Link href={slide.primary.href} className="btn-gold min-w-[9.5rem]">
-                    {slide.primary.label}
-                  </Link>
+                  {/* Swapped order: معرفی on the right, مشاهده دوره‌ها on the left */}
                   {slide.secondary?.href && (
                     <Link href={slide.secondary.href} className="btn-ghost-light min-w-[9.5rem]">
                       {slide.secondary.label}
                     </Link>
                   )}
+                  <Link href={slide.primary.href} className="btn-gold min-w-[9.5rem]">
+                    {slide.primary.label}
+                  </Link>
                 </div>
               </div>
 
@@ -275,37 +281,40 @@ export function Hero({
           </AnimatePresence>
         </div>
 
-        <div className="flex items-center justify-between pb-8">
-          <div className="flex items-center gap-2">
-            {heroSlides.map((s, i) => (
+        {/* Slider navigation controls — turned off for now until multiple slides are active */}
+        {SHOW_SLIDER_CONTROLS && heroSlides.length > 1 && (
+          <div className="flex items-center justify-between pb-8">
+            <div className="flex items-center gap-2">
+              {heroSlides.map((s, i) => (
+                <button
+                  key={s.id}
+                  onClick={() => goTo(i)}
+                  aria-label={`اسلاید ${i + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === index ? 'w-8 bg-gold' : 'w-2 bg-white/25 hover:bg-white/50'
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="flex items-center gap-2">
+              {/* RTL: ‹ advances, › goes back. */}
               <button
-                key={s.id}
-                onClick={() => goTo(i)}
-                aria-label={`اسلاید ${i + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  i === index ? 'w-8 bg-gold' : 'w-2 bg-white/25 hover:bg-white/50'
-                }`}
-              />
-            ))}
+                onClick={() => goTo(index + 1)}
+                aria-label="اسلاید بعدی"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold hover:text-gold-soft"
+              >
+                ‹
+              </button>
+              <button
+                onClick={() => goTo(index - 1)}
+                aria-label="اسلاید قبلی"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold hover:text-gold-soft"
+              >
+                ›
+              </button>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            {/* RTL: ‹ advances, › goes back. */}
-            <button
-              onClick={() => goTo(index + 1)}
-              aria-label="اسلاید بعدی"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold hover:text-gold-soft"
-            >
-              ‹
-            </button>
-            <button
-              onClick={() => goTo(index - 1)}
-              aria-label="اسلاید قبلی"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white/70 transition-colors hover:border-gold hover:text-gold-soft"
-            >
-              ›
-            </button>
-          </div>
-        </div>
+        )}
       </div>
 
       {SHOW_STATS && (

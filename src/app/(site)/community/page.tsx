@@ -49,10 +49,12 @@ export default function CommunityPage() {
               <ul className="mt-4 space-y-3">
                 {community.perks.map((perk) => (
                   <li key={perk} className="flex items-start gap-3 text-sm leading-7 text-ink-soft">
-                    <span className="mt-1.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-[10px] font-black text-gold">
-                      ✓
+                    <span className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-gold">
+                      <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M2.5 6.2 4.8 8.5 9.5 3.5" />
+                      </svg>
                     </span>
-                    {perk}
+                    <span>{perk}</span>
                   </li>
                 ))}
               </ul>

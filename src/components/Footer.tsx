@@ -32,8 +32,25 @@ export function Footer() {
             </span>
             <span className="text-sm font-extrabold">{site.brand}</span>
           </div>
-          <p className="mt-4 max-w-xs whitespace-pre-line text-xs leading-6 text-white/50">{site.footerText}</p>
-          <SocialLinks site={site} />
+
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <SocialLinks site={site} className="mt-0" />
+            {site.email && (
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-3.5 text-xs text-white/80 transition-colors hover:border-gold hover:text-gold-soft ltr"
+                aria-label={`ارسال ایمیل به ${site.email}`}
+                title={String(site.email)}
+              >
+                <svg className="h-4 w-4 shrink-0 text-gold-soft" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+                <span className="font-medium">{String(site.email)}</span>
+              </a>
+            )}
+          </div>
+
+          <p className="mt-6 max-w-xs text-xs leading-6 text-white/50">{site.footerText}</p>
         </div>
 
         {columns.map((column) => (

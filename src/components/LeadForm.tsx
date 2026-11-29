@@ -94,7 +94,7 @@ export function LeadForm({
             rows={5}
             value={values[field] || ''}
             onChange={bind(field)}
-            className="w-full flex-1 rounded-2xl border border-line bg-paper px-4 py-3 text-sm outline-none transition-colors focus:border-brand-400"
+            className="w-full flex-1 rounded-2xl border border-line bg-paper px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-brand-400 placeholder:text-ink-mute"
           />
           </label>
         ) : (
@@ -109,7 +109,7 @@ export function LeadForm({
             // The number keeps its own left-to-right order, but the field sits
             // on the right like every other one on the page.
             dir={field === 'phone' ? 'ltr' : undefined}
-            className={`w-full rounded-full border border-line bg-paper px-4 py-3 text-sm outline-none transition-colors focus:border-brand-400 ${
+            className={`w-full rounded-full border border-line bg-paper px-4 py-3 text-sm font-medium text-ink outline-none transition-colors focus:border-brand-400 placeholder:text-ink-mute ${
               field === 'phone' ? 'text-right' : ''
             }`}
           />

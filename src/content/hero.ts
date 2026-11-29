@@ -29,7 +29,7 @@ export const hero = {
       lead: 'آکادمی ریتیل ایران، مرجع توسعه دانش و مهارت‌های فروشگاه‌داری',
       primary: {
         href: '/programs/',
-        label: 'مشاهده'
+        label: 'مشاهده دوره‌ها'
       },
       secondary: {
         href: '/about/',
