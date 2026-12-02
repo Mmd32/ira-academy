@@ -55,7 +55,7 @@ export default function EditExamPage({ searchParams }: Props) {
           </Field>
           <label className="flex items-center gap-3 text-sm">
             <input type="checkbox" name="published" defaultChecked={exam?.published ?? false} className="h-4 w-4" />
-            منتشر شود (دانش‌پذیران گروه‌های انتخاب‌شده آن را ببینند)
+            آزمون فعال و منتشر باشد (برای غیرفعال کردن موقت، تیک را بردارید)
           </label>
         </section>
 

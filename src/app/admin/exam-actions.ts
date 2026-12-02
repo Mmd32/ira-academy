@@ -305,6 +305,19 @@ export async function deleteExamAction(formData: FormData) {
   redirect('/admin/exams/');
 }
 
+export async function toggleExamPublishedAction(formData: FormData) {
+  requireUser();
+  const id = Number(formData.get('id'));
+  const next = formData.get('published') === '1' ? 1 : 0;
+  if (id) {
+    const { db } = await import('@/server/db');
+    db().prepare(`UPDATE exams SET published = ? WHERE id = ?`).run(next, id);
+  }
+  revalidatePath('/admin/exams');
+  revalidatePath('/portal');
+  redirect('/admin/exams/');
+}
+
 export type QuestionState = { ok: boolean; message: string } | null;
 
 export async function saveQuestionAction(_prev: QuestionState, formData: FormData): Promise<QuestionState> {

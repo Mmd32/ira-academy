@@ -7,6 +7,7 @@ import { formatFa } from '@/lib/tehran-time';
 import { fa } from '@/lib/text';
 
 import { PageTitle } from '../ui';
+import { toggleExamPublishedAction } from '../exam-actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +50,7 @@ export default function ExamsPage() {
                         e.published ? 'bg-emerald-100 text-emerald-800' : 'bg-neutral-200 text-neutral-700'
                       }`}
                     >
-                      {e.published ? 'منتشر شده' : 'پیش‌نویس'}
+                      {e.published ? 'فعال' : 'غیرفعال'}
                     </span>
                     <h2 className="font-extrabold text-ink">{e.title}</h2>
                   </div>
@@ -68,6 +69,20 @@ export default function ExamsPage() {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-4 text-xs font-bold text-brand">
+                  <form action={toggleExamPublishedAction}>
+                    <input type="hidden" name="id" value={e.id} />
+                    <input type="hidden" name="published" value={e.published ? '0' : '1'} />
+                    <button
+                      type="submit"
+                      className={`rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                        e.published
+                          ? 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                          : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                      }`}
+                    >
+                      {e.published ? 'غیرفعال کردن' : 'فعال کردن'}
+                    </button>
+                  </form>
                   <Link href={`/admin/exams/questions/?id=${e.id}`} className="hover:underline">
                     سؤال‌ها
                   </Link>
