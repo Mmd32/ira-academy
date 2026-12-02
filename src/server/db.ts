@@ -192,6 +192,7 @@ function migrate(d: Database.Database) {
       end_at        TEXT,
       duration_min  INTEGER,
       max_attempts  INTEGER NOT NULL DEFAULT 1,
+      question_count INTEGER,
       shuffle_questions INTEGER NOT NULL DEFAULT 1,
       shuffle_options   INTEGER NOT NULL DEFAULT 1,
       result_mode   TEXT NOT NULL DEFAULT 'immediate',
@@ -306,6 +307,8 @@ function migrate(d: Database.Database) {
   addColumn('attempts', 'org_name', "TEXT NOT NULL DEFAULT ''");
   // The profile an article's author links to; empty means a name only.
   addColumn('articles', 'author_slug', "TEXT NOT NULL DEFAULT ''");
+  // Optional limit on how many random questions each sitting draws from the bank.
+  addColumn('exams', 'question_count', 'INTEGER');
 }
 
 /**

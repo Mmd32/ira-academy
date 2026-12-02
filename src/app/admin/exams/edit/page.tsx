@@ -1,10 +1,11 @@
 import Link from 'next/link';
 
 import { requireAdmin } from '@/server/guard';
-import { examGroupIds, getExam } from '@/server/exams';
+import { examGroupIds, examSummary, getExam } from '@/server/exams';
 import { listGroups } from '@/server/students';
 import { RESULT_MODES } from '@/lib/exam-shared';
 import { toTehranInput } from '@/lib/tehran-time';
+import { fa } from '@/lib/text';
 import { JalaliDateTime } from '@/components/JalaliPreview';
 
 import { deleteExamAction, saveExamAction } from '../../exam-actions';
@@ -20,6 +21,7 @@ export default function EditExamPage({ searchParams }: Props) {
   const exam = searchParams.id ? getExam(Number(searchParams.id)) : undefined;
   const groups = listGroups();
   const selected = new Set(exam ? examGroupIds(exam.id) : []);
+  const bankCount = exam ? examSummary(exam.id).questions : 0;
 
   return (
     <>
@@ -85,6 +87,23 @@ export default function EditExamPage({ searchParams }: Props) {
         </section>
 
         <section className="card grid gap-5 p-7 sm:grid-cols-2">
+          <Field
+            label="تعداد سؤال‌های آزمون"
+            hint={
+              exam
+                ? `از ${fa(bankCount)} سؤال ثبت‌شده، چند سؤال به هر نفر داده شود؟ (خالی = همه)`
+                : 'چند سؤال از بانک سؤال برای هر نفر انتخاب شود؟ (خالی = همه)'
+            }
+          >
+            <input
+              name="questionCount"
+              type="number"
+              min={1}
+              defaultValue={exam?.questionCount ?? ''}
+              placeholder={exam && bankCount > 0 ? String(bankCount) : 'همه'}
+              className={`${fieldBox} ltr`}
+            />
+          </Field>
           <Field label="تعداد دفعات مجاز شرکت">
             <input
               name="maxAttempts"
@@ -105,9 +124,10 @@ export default function EditExamPage({ searchParams }: Props) {
               className={`${fieldBox} ltr`}
             />
           </Field>
+          <div className="hidden sm:block" />
           <label className="flex items-center gap-3 text-sm">
             <input type="checkbox" name="shuffleQuestions" defaultChecked={exam?.shuffleQuestions ?? true} className="h-4 w-4" />
-            ترتیب سؤال‌ها برای هر نفر تصادفی باشد
+            انتخاب و ترتیب سؤال‌ها برای هر نفر تصادفی باشد
           </label>
           <label className="flex items-center gap-3 text-sm">
             <input type="checkbox" name="shuffleOptions" defaultChecked={exam?.shuffleOptions ?? true} className="h-4 w-4" />

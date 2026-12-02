@@ -273,6 +273,8 @@ export async function saveExamAction(formData: FormData) {
 
   const duration = Number(formData.get('durationMin'));
   const pass = String(formData.get('passPercent') ?? '').trim();
+  const qCountRaw = String(formData.get('questionCount') ?? '').trim();
+  const qCountNum = Number(qCountRaw);
 
   const examId = saveExam(id, {
     title,
@@ -282,6 +284,7 @@ export async function saveExamAction(formData: FormData) {
     endAt,
     durationMin: Number.isInteger(duration) && duration > 0 ? duration : null,
     maxAttempts: Math.max(1, Math.min(20, Number(formData.get('maxAttempts')) || 1)),
+    questionCount: qCountRaw && Number.isInteger(qCountNum) && qCountNum > 0 ? qCountNum : null,
     shuffleQuestions: formData.get('shuffleQuestions') === 'on',
     shuffleOptions: formData.get('shuffleOptions') === 'on',
     resultMode,

@@ -33,6 +33,7 @@ export type Exam = {
   endAt: string | null;
   durationMin: number | null;
   maxAttempts: number;
+  questionCount: number | null;
   shuffleQuestions: boolean;
   shuffleOptions: boolean;
   resultMode: ResultMode;

@@ -32,12 +32,14 @@ export function ExamRunner({
   attemptId,
   paper,
   initialAnswers,
+  startedAt,
   deadlineAt,
   serverNow,
 }: {
   attemptId: number;
   paper: PaperQuestion[];
   initialAnswers: Record<string, number>;
+  startedAt: string;
   deadlineAt: string | null;
   serverNow: number;
 }) {
@@ -86,27 +88,47 @@ export function ExamRunner({
   };
 
   const urgent = left !== null && left < 5 * 60_000;
+  const critical = left !== null && left < 60_000;
+  const totalMs = deadline ? Math.max(1, deadline - new Date(startedAt).getTime()) : null;
+  const timePct = left !== null && totalMs ? Math.max(0, Math.min(100, (left / totalMs) * 100)) : null;
 
   return (
     <div>
-      <div className="sticky top-0 z-30 -mx-4 border-b border-line bg-white/95 px-4 py-3 backdrop-blur-none sm:mx-0 sm:rounded-2xl sm:border">
+      <div className="sticky top-20 z-30 -mx-4 overflow-hidden border-b border-line bg-white/95 px-4 py-3 shadow-sm sm:mx-0 sm:rounded-2xl sm:border">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-sm font-bold text-ink">
             {fa(answeredCount)} از {fa(paper.length)} سؤال پاسخ داده شد
           </span>
           {left !== null ? (
-            <span
-              className={`ltr rounded-full px-4 py-1.5 font-mono text-sm font-black ${
-                urgent ? 'bg-red-100 text-red-700' : 'bg-brand/10 text-brand'
-              }`}
-              aria-live="off"
-            >
-              {clock(left)}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold text-ink-mute">زمان باقی‌مانده:</span>
+              <span
+                className={`ltr rounded-full px-4 py-1.5 font-mono text-sm font-black tabular-nums ${
+                  critical
+                    ? 'animate-pulse bg-red-600 text-white'
+                    : urgent
+                      ? 'bg-red-100 text-red-700'
+                      : 'bg-brand/10 text-brand'
+                }`}
+                aria-live="off"
+              >
+                {clock(left)}
+              </span>
+            </div>
           ) : (
             <span className="text-xs text-ink-mute">بدون محدودیت زمان</span>
           )}
         </div>
+        {timePct !== null && (
+          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
+            <div
+              className={`h-full transition-all duration-500 ${
+                critical ? 'bg-red-600' : urgent ? 'bg-red-500' : 'bg-brand'
+              }`}
+              style={{ width: `${timePct}%` }}
+            />
+          </div>
+        )}
         {saveFailed && (
           <p className="mt-2 text-xs text-red-700" role="alert">
             پاسخ آخر ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره انتخاب کنید.

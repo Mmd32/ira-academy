@@ -54,8 +54,10 @@ export default function ExamsPage() {
                     <h2 className="font-extrabold text-ink">{e.title}</h2>
                   </div>
                   <p className="mt-2 text-xs leading-7 text-ink-mute">
-                    {fa(s.questions)} سؤال · {fa(s.groups)} گروه · {fa(s.students)} دانش‌پذیر ·{' '}
-                    {fa(s.attempts)} شرکت
+                    {e.questionCount && e.questionCount < s.questions
+                      ? `${fa(e.questionCount)} از ${fa(s.questions)} سؤال`
+                      : `${fa(s.questions)} سؤال`}{' '}
+                    · {fa(s.groups)} گروه · {fa(s.students)} دانش‌پذیر · {fa(s.attempts)} شرکت
                     <br />
                     {e.startAt ? `از ${formatFa(e.startAt)}` : 'بدون زمان شروع'}
                     {e.endAt ? ` تا ${formatFa(e.endAt)}` : ' · بدون زمان پایان'}

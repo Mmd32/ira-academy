@@ -54,6 +54,7 @@ export default function ExamPage({ params, searchParams }: Props) {
               attemptId={attempt.id}
               paper={paperFor(attempt)}
               initialAnswers={attempt.answers}
+              startedAt={attempt.startedAt}
               deadlineAt={attempt.deadlineAt}
               serverNow={Date.now()}
             />
@@ -66,6 +67,8 @@ export default function ExamPage({ params, searchParams }: Props) {
   const done = attemptsFor(exam.id, student.id).filter((a) => a.submittedAt);
   const visible = canSeeResult(exam);
   const questions = new Map(listQuestions(exam.id).map((q) => [q.id, q]));
+  const activeCount =
+    exam.questionCount && exam.questionCount > 0 ? Math.min(exam.questionCount, questions.size) : questions.size;
 
   return (
     <>
@@ -85,7 +88,7 @@ export default function ExamPage({ params, searchParams }: Props) {
           <div className="card p-7">
             <h2 className="font-extrabold text-ink">مشخصات آزمون</h2>
             <ul className="mt-4 space-y-2 text-sm leading-7 text-ink-soft">
-              <li>تعداد سؤال: {fa(questions.size)}</li>
+              <li>تعداد سؤال: {fa(activeCount)}</li>
               <li>{exam.durationMin ? `مدت پاسخ‌گویی: ${fa(exam.durationMin)} دقیقه از لحظه‌ی شروع` : 'محدودیت مدت ندارد'}</li>
               {exam.startAt && <li>شروع: {formatFa(exam.startAt)}</li>}
               {exam.endAt && <li>پایان: {formatFa(exam.endAt)}</li>}

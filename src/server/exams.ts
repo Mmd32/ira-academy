@@ -31,6 +31,7 @@ function toExam(r: Row): Exam {
     endAt: r.end_at ? String(r.end_at) : null,
     durationMin: r.duration_min == null ? null : Number(r.duration_min),
     maxAttempts: Number(r.max_attempts),
+    questionCount: r.question_count == null ? null : Number(r.question_count),
     shuffleQuestions: Number(r.shuffle_questions) === 1,
     shuffleOptions: Number(r.shuffle_options) === 1,
     resultMode: String(r.result_mode) as ResultMode,
@@ -61,6 +62,7 @@ export function saveExam(id: number | null, input: ExamInput): number {
     input.endAt,
     input.durationMin,
     Math.max(1, input.maxAttempts),
+    input.questionCount,
     input.shuffleQuestions ? 1 : 0,
     input.shuffleOptions ? 1 : 0,
     input.resultMode,
@@ -71,7 +73,7 @@ export function saveExam(id: number | null, input: ExamInput): number {
   if (id) {
     d.prepare(
       `UPDATE exams SET title=?, description=?, published=?, start_at=?, end_at=?, duration_min=?,
-         max_attempts=?, shuffle_questions=?, shuffle_options=?, result_mode=?, show_answers=?, pass_percent=?
+         max_attempts=?, question_count=?, shuffle_questions=?, shuffle_options=?, result_mode=?, show_answers=?, pass_percent=?
        WHERE id = ?`,
     ).run(...values, id);
     return id;
@@ -80,8 +82,8 @@ export function saveExam(id: number | null, input: ExamInput): number {
   const info = d
     .prepare(
       `INSERT INTO exams (title, description, published, start_at, end_at, duration_min,
-         max_attempts, shuffle_questions, shuffle_options, result_mode, show_answers, pass_percent, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         max_attempts, question_count, shuffle_questions, shuffle_options, result_mode, show_answers, pass_percent, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(...values, new Date().toISOString());
   return Number(info.lastInsertRowid);
@@ -332,7 +334,12 @@ export function attributionFor(examId: number, studentId: number): { code: strin
 
 /** Marks and stores an attempt from whatever answers it holds. */
 function grade(attempt: Attempt, submittedAt: string) {
-  const questions = listQuestions(attempt.examId);
+  const all = listQuestions(attempt.examId);
+  const byId = new Map(all.map((q) => [q.id, q]));
+  const questions =
+    attempt.questionOrder.length > 0
+      ? attempt.questionOrder.map((id) => byId.get(id)).filter((q): q is Question => Boolean(q))
+      : all;
   let score = 0;
   let max = 0;
   let correctCount = 0;
@@ -459,11 +466,17 @@ export function startAttempt(exam: Exam, studentId: number): StartResult {
   if (questions.length === 0) return { ok: false, error: 'این آزمون هنوز سؤالی ندارد.' };
 
   const ids = questions.map((q) => q.id);
-  const order = exam.shuffleQuestions ? shuffled(ids) : ids;
+  const pool = exam.shuffleQuestions ? shuffled(ids) : ids;
+  const count =
+    exam.questionCount && exam.questionCount > 0 ? Math.min(exam.questionCount, pool.length) : pool.length;
+  const order = pool.slice(0, count);
+  const byId = new Map(questions.map((q) => [q.id, q]));
   const optionOrders: Record<string, number[]> = {};
-  for (const q of questions) {
+  for (const qid of order) {
+    const q = byId.get(qid);
+    if (!q) continue;
     const idx = q.options.map((_, i) => i);
-    optionOrders[String(q.id)] = exam.shuffleOptions ? shuffled(idx) : idx;
+    optionOrders[String(qid)] = exam.shuffleOptions ? shuffled(idx) : idx;
   }
 
   const now = new Date();
