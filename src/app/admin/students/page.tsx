@@ -6,6 +6,7 @@ import { formatFa } from '@/lib/tehran-time';
 import { fa } from '@/lib/text';
 
 import { PageTitle } from '../ui';
+import { ExportCredentialsButton } from '../orgs/edit/ExportCredentialsButton';
 import { AddStudentForm, ImportForm, StudentRow } from './StudentForms';
 
 export const dynamic = 'force-dynamic';
@@ -121,6 +122,18 @@ export default function StudentsPage({ searchParams }: Props) {
           {fa(students.length)} از {fa(all.length)} دانش‌پذیر
         </span>
       </form>
+
+      {orgFilter > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <a href={`/admin/orgs/export/?id=${orgFilter}`} className="btn-secondary !py-2 text-xs">
+            فهرست کدهای سازمان (Excel)
+          </a>
+          <ExportCredentialsButton
+            orgId={orgFilter}
+            orgName={orgs.find((o) => o.id === orgFilter)?.name ?? 'سازمان'}
+          />
+        </div>
+      )}
 
       {students.length === 0 ? (
         <div className="card mt-6 p-10 text-center text-ink-soft">

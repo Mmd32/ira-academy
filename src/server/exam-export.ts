@@ -1,4 +1,5 @@
 import { db } from './db';
+import { hashPassword } from './auth';
 import {
   allAttempts,
   getExam,
@@ -9,7 +10,7 @@ import {
 } from './exams';
 import { formatJalaliPlain } from '@/lib/tehran-time';
 import { buildXlsx, type Cell } from './xlsx';
-import { getOrg, orgMembers } from './students';
+import { generatePassword, getOrg, orgMembers } from './students';
 import type { Exam } from '@/lib/exam-shared';
 
 /**
@@ -159,5 +160,43 @@ export function orgRosterWorkbook(orgId: number): { filename: string; data: Buff
   return {
     filename: `${safeName(org.name)}-کد-دانشجویی.xlsx`,
     data: buildXlsx([{ name: 'کدها', rows, widths: [16, 26, 14, 20, 12] }]),
+  };
+}
+
+/** Resets passwords for all members of an organisation and returns a credential sheet. */
+export function orgCredentialsWorkbook(orgId: number): { filename: string; data: Buffer } | null {
+  const org = getOrg(orgId);
+  if (!org) return null;
+
+  const d = db();
+  const students = new Map(
+    (d.prepare(`SELECT id, name, national_id, store FROM students`).all() as {
+      id: number;
+      name: string;
+      national_id: string | null;
+      store: string;
+    }[]).map((s) => [s.id, s]),
+  );
+
+  const members = orgMembers(orgId);
+  const rows: Cell[][] = [['ردیف', 'کد دانشجویی', 'نام و نام خانوادگی', 'فروشگاه', 'نام کاربری (کد ملی)', 'رمز عبور']];
+
+  const upd = d.prepare(`UPDATE students SET password_hash = ? WHERE id = ?`);
+  const delSess = d.prepare(`DELETE FROM student_sessions WHERE student_id = ?`);
+
+  d.transaction(() => {
+    for (const m of members) {
+      const s = students.get(m.studentId);
+      if (!s) continue;
+      const pw = generatePassword();
+      upd.run(hashPassword(pw), s.id);
+      delSess.run(s.id);
+      rows.push([rows.length, m.code, s.name, s.store, s.national_id ?? '', pw]);
+    }
+  })();
+
+  return {
+    filename: `${safeName(org.name)}-نام-کاربری-و-رمز.xlsx`,
+    data: buildXlsx([{ name: 'ورود', rows, widths: [7, 14, 24, 16, 20, 14] }]),
   };
 }

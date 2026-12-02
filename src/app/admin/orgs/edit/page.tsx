@@ -7,6 +7,7 @@ import { getOrg, listGroups, listStudents, orgMembers } from '@/server/students'
 import { deleteOrgAction, saveOrgAction } from '../../exam-actions';
 import { Field, PageTitle, fieldBox } from '../../ui';
 import { DeleteOrgButton } from './DeleteOrgButton';
+import { ExportCredentialsButton } from './ExportCredentialsButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,9 +30,12 @@ export default function EditOrgPage({ searchParams }: Props) {
       <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <PageTitle eyebrow="سازمان" title={org.name} />
         {codes.size > 0 && (
-          <a href={`/admin/orgs/export/?id=${org.id}`} className="btn-secondary !py-2.5 text-xs">
-            فهرست کدها (Excel)
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={`/admin/orgs/export/?id=${org.id}`} className="btn-secondary !py-2.5 text-xs">
+              فهرست کدها (Excel)
+            </a>
+            <ExportCredentialsButton orgId={org.id} orgName={org.name} />
+          </div>
         )}
       </div>
 
