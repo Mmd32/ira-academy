@@ -12,10 +12,11 @@ type NavLabels = {
   login: NavLink;
   mobileLogin: string;
   logo: string;
+  studentName: string | null;
 };
 
 export function Nav({ labels }: { labels: NavLabels }) {
-  const { links, cta, login, mobileLogin, logo } = labels;
+  const { links, cta, login, mobileLogin, logo, studentName } = labels;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -84,24 +85,39 @@ export function Nav({ labels }: { labels: NavLabels }) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          {/* Two actions, one control: enrol on the right, sign in on the left. */}
-          <div
-            className={`flex items-center overflow-hidden rounded-full ${
-              overHero ? 'bg-gold text-ink' : 'bg-brand text-white'
-            }`}
-          >
-            <Link href={cta.href} className="flex min-h-11 items-center px-3.5 text-xs font-bold transition-opacity hover:opacity-85 sm:px-5">
-              {cta.label}
-            </Link>
-            <span className={`h-4 w-px ${overHero ? 'bg-ink/25' : 'bg-white/30'}`} aria-hidden />
+          {studentName ? (
             <Link
-              href={login.href}
-              className="flex min-h-11 items-center px-3.5 text-xs font-bold transition-opacity hover:opacity-85 sm:px-5"
-              title={mobileLogin}
+              href="/portal/"
+              className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-bold transition-opacity hover:opacity-85 sm:px-5 ${
+                overHero ? 'bg-gold text-ink' : 'bg-brand text-white'
+              }`}
+              title="درگاه دانش‌پذیران"
             >
-              {login.label}
+              <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.118a7.5 7.5 0 0 1 15 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.5-1.632Z" />
+              </svg>
+              <span className="max-w-[140px] truncate">{studentName}</span>
             </Link>
-          </div>
+          ) : (
+            /* Two actions, one control: enrol on the right, sign in on the left. */
+            <div
+              className={`flex items-center overflow-hidden rounded-full ${
+                overHero ? 'bg-gold text-ink' : 'bg-brand text-white'
+              }`}
+            >
+              <Link href={cta.href} className="flex min-h-11 items-center px-3.5 text-xs font-bold transition-opacity hover:opacity-85 sm:px-5">
+                {cta.label}
+              </Link>
+              <span className={`h-4 w-px ${overHero ? 'bg-ink/25' : 'bg-white/30'}`} aria-hidden />
+              <Link
+                href={login.href}
+                className="flex min-h-11 items-center px-3.5 text-xs font-bold transition-opacity hover:opacity-85 sm:px-5"
+                title={mobileLogin}
+              >
+                {login.label}
+              </Link>
+            </div>
+          )}
           <button
             onClick={() => setOpen((v) => !v)}
             aria-label="منو"
@@ -134,10 +150,10 @@ export function Nav({ labels }: { labels: NavLabels }) {
                 </Link>
               ))}
               <Link
-                href={login.href}
+                href={studentName ? '/portal/' : login.href}
                 className="py-3.5 text-sm font-bold text-brand"
               >
-                {mobileLogin}
+                {studentName ? `درگاه من (${studentName})` : mobileLogin}
               </Link>
             </div>
           </motion.nav>
