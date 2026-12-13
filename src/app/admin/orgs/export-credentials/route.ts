@@ -9,7 +9,12 @@ const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 export async function POST(request: Request) {
   if (!currentUser()) return new Response('Unauthorized', { status: 401 });
 
-  const form = await request.formData();
+  let form: FormData;
+  try {
+    form = await request.formData();
+  } catch {
+    return new Response('Bad Request', { status: 400 });
+  }
   const orgId = Number(form.get('orgId'));
   const file = orgId ? orgCredentialsWorkbook(orgId) : null;
   if (!file) return new Response('Not found', { status: 404 });

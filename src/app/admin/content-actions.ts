@@ -70,7 +70,7 @@ export async function saveArticleAction(formData: FormData) {
   if (!slug) return;
   const originalSlug = str(formData, 'originalSlug') || undefined;
 
-  upsertArticle(
+  const savedSlug = upsertArticle(
     {
       slug,
       published: on(formData, 'published'),
@@ -97,8 +97,8 @@ export async function saveArticleAction(formData: FormData) {
   revalidatePath('/admin/articles');
   revalidatePath('/knowledge');
   revalidatePath('/articles');
-  revalidatePath(`/knowledge/${encodeURIComponent(slug)}`);
-  if (originalSlug && originalSlug !== slug) {
+  revalidatePath(`/knowledge/${encodeURIComponent(savedSlug)}`);
+  if (originalSlug && originalSlug !== savedSlug) {
     revalidatePath(`/knowledge/${encodeURIComponent(originalSlug)}`);
   }
   redirect('/admin/articles/');
@@ -111,12 +111,13 @@ export async function deleteArticleAction(formData: FormData) {
   touchContent();
   revalidatePath('/admin/articles');
   revalidatePath('/knowledge');
+  revalidatePath('/articles');
 }
 
 export async function saveCourseAction(formData: FormData) {
   requireUser();
 
-  const id = str(formData, 'id');
+  const id = normalizeSlug(str(formData, 'id'));
   if (!id) return;
 
   upsertCourse(
@@ -192,4 +193,5 @@ export async function saveTextsAction(formData: FormData) {
   touchContent();
   revalidatePath('/admin/texts');
   revalidatePath('/', 'layout');
+  redirect('/admin/texts/?saved=1');
 }

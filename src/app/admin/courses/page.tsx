@@ -51,7 +51,7 @@ export default function CoursesPage() {
 
             <div className="flex shrink-0 items-center gap-4 text-xs">
               <Link
-                href={`/admin/courses/edit/?id=${c.id}`}
+                href={`/admin/courses/edit/?id=${encodeURIComponent(c.id)}`}
                 className="font-bold text-brand hover:underline"
               >
                 ویرایش

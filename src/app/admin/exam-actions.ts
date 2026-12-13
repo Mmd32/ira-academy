@@ -169,6 +169,8 @@ export async function deleteStudentAction(formData: FormData) {
   if (id) deleteStudent(id);
   revalidatePath('/admin/students');
   revalidatePath('/admin/groups');
+  revalidatePath('/admin/orgs');
+  revalidatePath('/admin/exams');
 }
 
 /* -------------------------------- groups -------------------------------- */
@@ -294,6 +296,7 @@ export async function saveExamAction(formData: FormData) {
 
   setExamGroups(examId, ids(formData, 'group'));
   revalidatePath('/admin/exams');
+  revalidatePath('/portal');
   redirect(`/admin/exams/edit/?id=${examId}&saved=1`);
 }
 
@@ -302,6 +305,7 @@ export async function deleteExamAction(formData: FormData) {
   const id = Number(formData.get('id'));
   if (id) deleteExam(id);
   revalidatePath('/admin/exams');
+  revalidatePath('/portal');
   redirect('/admin/exams/');
 }
 
@@ -458,7 +462,7 @@ export async function savePersonAction(formData: FormData) {
   if ('error' in result) redirect(`/admin/people/edit/${back}error=${encodeURIComponent(result.error)}`);
 
   revalidatePath('/', 'layout');
-  redirect(`/admin/people/edit/?slug=${result.slug}&saved=1`);
+  redirect(`/admin/people/edit/?slug=${encodeURIComponent(result.slug)}&saved=1`);
 }
 
 export async function deletePersonAction(formData: FormData) {

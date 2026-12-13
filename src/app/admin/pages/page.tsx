@@ -20,7 +20,7 @@ export default function PagesIndex() {
         {Object.entries(EDITABLE_PAGES).map(([slug, name]) => (
           <Link
             key={slug}
-            href={`/admin/pages/edit/?slug=${slug}`}
+            href={`/admin/pages/edit/?slug=${encodeURIComponent(slug)}`}
             className="card flex items-center justify-between p-5 transition-all hover:-translate-y-0.5 hover:shadow-lift"
           >
             <span className="font-extrabold text-ink">{name}</span>

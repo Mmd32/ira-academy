@@ -1,11 +1,34 @@
 'use server';
 
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 
 import { currentUser, pruneSessions, signIn, signOut } from '@/server/auth';
 import { deleteLead, updateLead } from '@/server/leads';
 import { LEAD_STATUSES, type LeadStatus } from '@/lib/leads-shared';
+
+/** In-memory brute-force guard for admin sign-in (8 failures / 15 min per IP or username). */
+const LOGIN_WINDOW_MS = 15 * 60_000;
+const LOGIN_MAX_FAILURES = 8;
+const loginFailures = new Map<string, number[]>();
+
+function tooManyLoginFailures(key: string): boolean {
+  const now = Date.now();
+  const recent = (loginFailures.get(key) ?? []).filter((t) => now - t < LOGIN_WINDOW_MS);
+  loginFailures.set(key, recent);
+  return recent.length >= LOGIN_MAX_FAILURES;
+}
+
+function noteLoginFailure(key: string) {
+  loginFailures.set(key, [...(loginFailures.get(key) ?? []), Date.now()]);
+  if (loginFailures.size > 1000) {
+    const now = Date.now();
+    loginFailures.forEach((times, k) => {
+      if (times.every((t) => now - t >= LOGIN_WINDOW_MS)) loginFailures.delete(k);
+    });
+  }
+}
 
 /** Every action that changes something calls this first. */
 function requireUser() {
@@ -15,15 +38,28 @@ function requireUser() {
 }
 
 export async function signInAction(_prev: string | null, formData: FormData): Promise<string | null> {
-  const username = String(formData.get('username') ?? '');
+  const username = String(formData.get('username') ?? '').trim();
   const password = String(formData.get('password') ?? '');
 
   if (!username || !password) return 'نام کاربری و رمز را وارد کنید.';
 
+  const h = headers();
+  const ip = (h.get('x-forwarded-for')?.split(',')[0] ?? h.get('x-real-ip') ?? 'unknown').trim();
+  const userKey = `u:${username.toLowerCase()}`;
+  const ipKey = `ip:${ip}`;
+  if (tooManyLoginFailures(ipKey) || tooManyLoginFailures(userKey)) {
+    return 'تلاش‌های ناموفق زیاد است؛ ۱۵ دقیقه دیگر دوباره امتحان کنید.';
+  }
+
   pruneSessions();
   const user = signIn(username, password);
-  if (!user) return 'نام کاربری یا رمز درست نیست.';
+  if (!user) {
+    noteLoginFailure(ipKey);
+    noteLoginFailure(userKey);
+    return 'نام کاربری یا رمز درست نیست.';
+  }
 
+  loginFailures.delete(userKey);
   redirect('/admin/');
 }
 

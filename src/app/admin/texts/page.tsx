@@ -22,7 +22,7 @@ const SITE_FIELDS: { key: string; label: string; hint?: string }[] = [
   { key: 'footerText', label: 'متن پاورقی', hint: 'زیر لوگو در انتهای همه‌ی صفحات' },
 ];
 
-export default function TextsPage() {
+export default function TextsPage({ searchParams }: { searchParams: { saved?: string } }) {
   requireAdmin();
   const site = getSite();
   const slides = listHeroSlidesForAdmin();
@@ -95,9 +95,12 @@ export default function TextsPage() {
           </div>
         </section>
 
-        <button type="submit" className="btn-primary w-fit">
-          ذخیره
-        </button>
+        <div className="flex flex-wrap items-center gap-4">
+          <button type="submit" className="btn-primary w-fit">
+            ذخیره
+          </button>
+          {searchParams.saved && <span className="text-sm text-emerald-700">ذخیره شد</span>}
+        </div>
       </form>
     </>
   );

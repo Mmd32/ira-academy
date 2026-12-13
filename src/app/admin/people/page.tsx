@@ -37,7 +37,7 @@ export default function PeoplePage() {
                 {group.map((p) => (
                   <Link
                     key={p.id}
-                    href={`/admin/people/edit/?slug=${p.slug}`}
+                    href={`/admin/people/edit/?slug=${encodeURIComponent(p.slug)}`}
                     className="card flex items-center gap-4 p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift"
                   >
                     {p.photo ? (

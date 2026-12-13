@@ -24,17 +24,27 @@ export type ArticleInput = {
   body: ArticleBlock[];
 };
 
-export function upsertArticle(input: ArticleInput, originalSlug?: string) {
+export function upsertArticle(input: ArticleInput, originalSlug?: string): string {
+  const d = db();
   const existing = originalSlug ?? input.slug;
-  const row = db().prepare(`SELECT position FROM articles WHERE slug = ?`).get(existing) as
+  const row = d.prepare(`SELECT position FROM articles WHERE slug = ?`).get(existing) as
     | { position: number }
     | undefined;
 
-  if (row && originalSlug && originalSlug !== input.slug) {
-    db().prepare(`DELETE FROM articles WHERE slug = ?`).run(originalSlug);
+  // Never silently overwrite a different existing article when creating or renaming.
+  let finalSlug = input.slug;
+  if (!originalSlug || originalSlug !== finalSlug) {
+    let n = 2;
+    while (d.prepare(`SELECT 1 FROM articles WHERE slug = ?`).get(finalSlug)) {
+      finalSlug = `${input.slug}-${n++}`;
+    }
   }
 
-  db()
+  if (row && originalSlug && originalSlug !== finalSlug) {
+    d.prepare(`DELETE FROM articles WHERE slug = ?`).run(originalSlug);
+  }
+
+  d
     .prepare(
       `INSERT INTO articles
          (slug, published, position, title, short_title, kind, author_name,
@@ -51,7 +61,7 @@ export function upsertArticle(input: ArticleInput, originalSlug?: string) {
          keywords = excluded.keywords, body = excluded.body`,
     )
     .run({
-      slug: input.slug,
+      slug: finalSlug,
       published: input.published ? 1 : 0,
       position: row?.position ?? 0,
       title: input.title,
@@ -67,6 +77,8 @@ export function upsertArticle(input: ArticleInput, originalSlug?: string) {
       keywords: json.stringify(input.keywords),
       body: json.stringify(input.body),
     });
+
+  return finalSlug;
 }
 
 export function deleteArticle(slug: string) {
@@ -85,12 +97,21 @@ export type CourseInput = {
   position: number;
 };
 
-export function upsertCourse(input: CourseInput, originalId?: string) {
-  if (originalId && originalId !== input.id) {
-    db().prepare(`DELETE FROM courses WHERE id = ?`).run(originalId);
+export function upsertCourse(input: CourseInput, originalId?: string): string {
+  const d = db();
+  let finalId = input.id;
+  if (!originalId || originalId !== finalId) {
+    let n = 2;
+    while (d.prepare(`SELECT 1 FROM courses WHERE id = ?`).get(finalId)) {
+      finalId = `${input.id}-${n++}`;
+    }
   }
 
-  db()
+  if (originalId && originalId !== finalId) {
+    d.prepare(`DELETE FROM courses WHERE id = ?`).run(originalId);
+  }
+
+  d
     .prepare(
       `INSERT INTO courses
          (id, kind, model, enabled, position, title, blurb, audience, sessions, hours, duration, type)
@@ -101,7 +122,7 @@ export function upsertCourse(input: CourseInput, originalId?: string) {
          sessions = excluded.sessions, hours = excluded.hours`,
     )
     .run({
-      id: input.id,
+      id: finalId,
       model: input.model,
       enabled: input.enabled ? 1 : 0,
       position: input.position,
@@ -111,6 +132,8 @@ export function upsertCourse(input: CourseInput, originalId?: string) {
       sessions: input.sessions,
       hours: input.hours,
     });
+
+  return finalId;
 }
 
 export function deleteCourse(id: string) {

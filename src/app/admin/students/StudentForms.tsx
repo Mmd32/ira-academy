@@ -285,7 +285,7 @@ export function StudentRow({ student }: { student: StudentRowData }) {
               <label className="block text-sm">
                 <span className="font-semibold text-ink">رمز جدید</span>
                 <span className="mr-2 text-xs text-ink-mute">خالی = خودکار. وارد بودن دانش‌پذیر پایان می‌یابد.</span>
-                <input name="password" className={`${fieldBox} ltr`} autoComplete="off" />
+                <input name="password" minLength={6} className={`${fieldBox} ltr`} autoComplete="off" />
               </label>
               <div>
                 <Submit pendingText="…">تعیین رمز جدید</Submit>
