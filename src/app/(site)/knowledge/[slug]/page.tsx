@@ -27,7 +27,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!article) return {};
 
   const site = getSite();
-  const url = `/knowledge/${article.slug}/`;
+  const url = `/knowledge/${encodeURIComponent(article.slug)}/`;
   return {
     title: article.title,
     description: article.excerpt,
@@ -62,7 +62,8 @@ export default function ArticlePage({ params }: Props) {
   if (!article) notFound();
 
   const site = getSite();
-  const url = `${siteUrl}/knowledge/${article.slug}/`;
+  const encodedSlug = encodeURIComponent(article.slug);
+  const url = `${siteUrl}/knowledge/${encodedSlug}/`;
 
   // Article schema, so search engines can show the author and date.
   const jsonLd = {
@@ -107,7 +108,7 @@ export default function ArticlePage({ params }: Props) {
             breadcrumbSchema([
               { name: 'خانه', path: '/' },
               { name: 'کتابخانه ریتیل', path: '/knowledge/' },
-              { name: article.shortTitle || article.title, path: `/knowledge/${article.slug}/` },
+              { name: article.shortTitle || article.title, path: `/knowledge/${encodedSlug}/` },
             ]),
           ),
         }}
@@ -293,7 +294,7 @@ export default function ArticlePage({ params }: Props) {
               {others.slice(0, 2).map((other) => (
                 <Link
                   key={other.slug}
-                  href={`/knowledge/${other.slug}/`}
+                  href={`/knowledge/${encodeURIComponent(other.slug)}/`}
                   className="card flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
                   <span className="w-fit rounded-full border border-brand/10 bg-brand/5 px-3 py-1 text-[10px] font-bold text-brand-600">

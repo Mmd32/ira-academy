@@ -79,7 +79,7 @@ export default function KnowledgePage() {
             {posts.map((post) => (
               <Reveal key={post.slug} className="h-full">
                 <Link
-                  href={`/knowledge/${post.slug}/`}
+                  href={`/knowledge/${encodeURIComponent(post.slug)}/`}
                   className="group card flex h-full flex-col overflow-hidden p-0 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -133,7 +133,7 @@ export function ArticlesPreview() {
           {posts.map((post, i) => (
             <Reveal key={post.slug} delay={0.08 * i} className="h-full">
               <Link
-                href={`/knowledge/${post.slug}/`}
+                href={`/knowledge/${encodeURIComponent(post.slug)}/`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}

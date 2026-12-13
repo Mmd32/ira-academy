@@ -62,14 +62,14 @@ export default function ArticlesPage() {
 
             <div className="flex shrink-0 items-center gap-4 text-xs">
               <Link
-                href={`/knowledge/${a.slug}/`}
+                href={`/knowledge/${encodeURIComponent(a.slug)}/`}
                 target="_blank"
                 className="text-ink-mute hover:text-brand"
               >
                 دیدن ↗
               </Link>
               <Link
-                href={`/admin/articles/edit/?slug=${a.slug}`}
+                href={`/admin/articles/edit/?slug=${encodeURIComponent(a.slug)}`}
                 className="font-bold text-brand hover:underline"
               >
                 ویرایش

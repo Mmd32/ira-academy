@@ -106,7 +106,7 @@ export default function ProfilePage({ params }: Props) {
                   {posts.map((post) => (
                     <Reveal key={post.slug}>
                       <Link
-                        href={`/knowledge/${post.slug}/`}
+                        href={`/knowledge/${encodeURIComponent(post.slug)}/`}
                         className="card block p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
                       >
                         <span className="w-fit rounded-full bg-gold/15 px-3 py-1 text-[10px] font-black text-gold">{post.kind}</span>

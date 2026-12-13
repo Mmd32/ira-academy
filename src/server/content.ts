@@ -181,9 +181,20 @@ export function getArticleBySlug(
   slug: string,
   options: { includeDrafts?: boolean } = {},
 ): Article | undefined {
-  const row = db()
-    .prepare(`SELECT * FROM articles WHERE slug = ?${options.includeDrafts ? '' : ' AND published = 1'}`)
-    .get(slug) as Row | undefined;
+  const stmt = db().prepare(
+    `SELECT * FROM articles WHERE slug = ?${options.includeDrafts ? '' : ' AND published = 1'}`,
+  );
+  let row = stmt.get(slug) as Row | undefined;
+  if (!row) {
+    try {
+      const decoded = decodeURIComponent(slug);
+      if (decoded !== slug) {
+        row = stmt.get(decoded) as Row | undefined;
+      }
+    } catch {
+      // Malformed percent-encoding in URL — leave as not found.
+    }
+  }
   return row ? toArticle(row) : undefined;
 }
 

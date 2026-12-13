@@ -52,11 +52,23 @@ function readBlocks(f: FormData): ArticleBlock[] {
   return blocks;
 }
 
+function normalizeSlug(raw: string): string {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, '-and-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return cleaned || raw.trim();
+}
+
 export async function saveArticleAction(formData: FormData) {
   requireUser();
 
-  const slug = str(formData, 'slug');
+  const slug = normalizeSlug(str(formData, 'slug'));
   if (!slug) return;
+  const originalSlug = str(formData, 'originalSlug') || undefined;
 
   upsertArticle(
     {
@@ -78,13 +90,17 @@ export async function saveArticleAction(formData: FormData) {
         .filter(Boolean),
       body: readBlocks(formData),
     },
-    str(formData, 'originalSlug') || undefined,
+    originalSlug,
   );
 
   touchContent();
   revalidatePath('/admin/articles');
   revalidatePath('/knowledge');
-  revalidatePath(`/knowledge/${slug}`);
+  revalidatePath('/articles');
+  revalidatePath(`/knowledge/${encodeURIComponent(slug)}`);
+  if (originalSlug && originalSlug !== slug) {
+    revalidatePath(`/knowledge/${encodeURIComponent(originalSlug)}`);
+  }
   redirect('/admin/articles/');
 }
 

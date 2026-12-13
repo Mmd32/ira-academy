@@ -82,7 +82,19 @@ function AuthorPicker({ article, people }: { article?: Article; people: PersonOp
   );
 }
 
+function normalizeSlug(raw: string): string {
+  const cleaned = raw
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, '-and-')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return cleaned || raw.trim();
+}
+
 export function ArticleEditor({ article, people }: { article?: Article; people: PersonOption[] }) {
+  const [slug, setSlug] = useState(article?.slug ?? '');
   const [rows, setRows] = useState<Row[]>(
     article ? toRows(article.body) : [{ key: 0, type: 'lead', text: '', extra: '' }],
   );
@@ -115,12 +127,13 @@ export function ArticleEditor({ article, people }: { article?: Article; people: 
           <Field label="عنوان کوتاه" hint="برای کارت‌ها">
             <input name="shortTitle" defaultValue={article?.shortTitle} className={fieldBox} />
           </Field>
-          <Field label="نشانی مقاله" hint="انگلیسی، با خط تیره">
+          <Field label="نشانی مقاله" hint="انگلیسی، با خط تیره — فاصله و علائم خودکار اصلاح می‌شوند">
             <input
               name="slug"
-              defaultValue={article?.slug}
+              value={slug}
+              onChange={(e) => setSlug(e.target.value)}
+              onBlur={() => setSlug((prev) => normalizeSlug(prev))}
               required
-              pattern="[a-z0-9-]+"
               className={`${fieldBox} ltr`}
             />
           </Field>

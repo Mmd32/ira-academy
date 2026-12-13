@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // Each published article is its own indexable page.
     ...getArticles().map((a) => ({
-      url: `${siteUrl}/knowledge/${a.slug}/`,
+      url: `${siteUrl}/knowledge/${encodeURIComponent(a.slug)}/`,
       lastModified: new Date(a.publishedAt),
       changeFrequency: 'yearly' as const,
       priority: 0.7,
