@@ -133,18 +133,74 @@ export default function ArticlePage({ params }: Props) {
             {article.title}
           </h1>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/65">
-            {article.author.slug && getPerson(article.author.slug) ? (
-              <Link href={`/team/${article.author.slug}/`} className="font-bold text-gold-soft hover:underline">
-                {article.author.name}
-              </Link>
+          {(() => {
+            const authorPerson = article.author.slug ? getPerson(article.author.slug) : undefined;
+            const initial = article.author.name.trim().charAt(0) || 'ن';
+            const avatar = authorPerson?.photo ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={authorPerson.photo}
+                alt={article.author.name}
+                className="h-12 w-12 shrink-0 rounded-full border border-gold/40 bg-white/5 object-cover object-top shadow-sm sm:h-14 sm:w-14"
+              />
             ) : (
-              <span className="font-bold text-gold-soft">{article.author.name}</span>
-            )}
-            <span className="text-white/50">{article.author.title}</span>
-          </div>
+              <span
+                aria-hidden
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/30 bg-white/[0.06] text-base font-extrabold text-gold-soft sm:h-14 sm:w-14 sm:text-lg"
+              >
+                {initial}
+              </span>
+            );
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/45">
+            const content = (
+              <>
+                {avatar}
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={
+                        authorPerson
+                          ? 'text-sm font-bold text-gold-soft transition-colors group-hover:text-white group-hover:underline sm:text-base'
+                          : 'text-sm font-bold text-gold-soft sm:text-base'
+                      }
+                    >
+                      {article.author.name}
+                    </span>
+                    {authorPerson && (
+                      <span
+                        aria-hidden
+                        className="text-xs text-gold-soft/60 transition-transform group-hover:-translate-x-0.5 group-hover:text-gold-soft"
+                      >
+                        ←
+                      </span>
+                    )}
+                  </div>
+                  {article.author.title && (
+                    <p className="mt-0.5 text-xs leading-6 text-white/60 sm:text-sm">
+                      {article.author.title}
+                    </p>
+                  )}
+                </div>
+              </>
+            );
+
+            return (
+              <div className="mt-8">
+                {authorPerson ? (
+                  <Link
+                    href={`/team/${authorPerson.slug}/`}
+                    className="group inline-flex items-center gap-3.5 sm:gap-4"
+                  >
+                    {content}
+                  </Link>
+                ) : (
+                  <div className="inline-flex items-center gap-3.5 sm:gap-4">{content}</div>
+                )}
+              </div>
+            );
+          })()}
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-white/45">
             <time dateTime={article.publishedAt}>{faDate(article.publishedAt)}</time>
             <span>{fa(readingMinutes(article))} دقیقه مطالعه</span>
           </div>
@@ -240,35 +296,6 @@ export default function ArticlePage({ params }: Props) {
                 </Reveal>
               );
             })}
-
-            <Reveal>
-              <div className="mt-16 border-t border-line pt-8">
-                <p className="eyebrow">درباره نویسنده</p>
-                {(() => {
-                  const person = article.author.slug ? getPerson(article.author.slug) : undefined;
-                  return (
-                    <div className="mt-4 flex items-start gap-5">
-                      {person?.photo && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={person.photo} alt={person.name} className="h-20 w-20 shrink-0 rounded-full border border-line object-cover" />
-                      )}
-                      <div>
-                        <p className="text-lg font-extrabold text-ink">{article.author.name}</p>
-                        <p className="mt-1 leading-8 text-ink-soft">{article.author.title}</p>
-                        {person?.bio && (
-                          <p className="mt-2 line-clamp-3 text-sm leading-8 text-ink-soft">{person.bio}</p>
-                        )}
-                        {person && (
-                          <Link href={`/team/${person.slug}/`} className="mt-2 inline-block text-sm font-bold text-brand hover:underline">
-                            مشاهده‌ی پروفایل و نوشته‌های او ←
-                          </Link>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            </Reveal>
           </div>
         </div>
       </article>

@@ -49,7 +49,7 @@ function AuthorPicker({ article, people }: { article?: Article; people: PersonOp
 
   return (
     <>
-      <Field label="پروفایل نویسنده" hint="صفحه‌ی پروفایل او زیر مقاله لینک می‌شود">
+      <Field label="پروفایل نویسنده" hint="عکس و لینک صفحه‌ی بیو او در بالای مقاله نمایش داده می‌شود">
         <select
           name="authorSlug"
           value={slug}
