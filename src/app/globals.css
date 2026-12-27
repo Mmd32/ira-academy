@@ -41,7 +41,7 @@
 
 @layer components {
   .section {
-    @apply py-12 sm:py-16;
+    @apply py-8 sm:py-10;
   }
 
   .btn-primary,

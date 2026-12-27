@@ -309,6 +309,8 @@ function migrate(d: Database.Database) {
   addColumn('articles', 'author_slug', "TEXT NOT NULL DEFAULT ''");
   // Optional limit on how many random questions each sitting draws from the bank.
   addColumn('exams', 'question_count', 'INTEGER');
+  // Rich landing-page content for each course (syllabus, goals, schedule, instructor, certificate).
+  addColumn('courses', 'details', "TEXT NOT NULL DEFAULT '{}'");
 }
 
 /**

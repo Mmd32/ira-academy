@@ -19,7 +19,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#0A1128] text-white">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container-x grid gap-7 py-9 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 shrink-0 place-items-center">
@@ -50,16 +50,16 @@ export function Footer() {
             )}
           </div>
 
-          <p className="mt-6 max-w-xs text-xs leading-6 text-white/50">{site.footerText}</p>
+          <p className="mt-4 max-w-xs text-xs leading-6 text-white/50">{site.footerText}</p>
         </div>
 
         {columns.map((column) => (
           <div key={column.title}>
             <div className="eyebrow-light">{column.title}</div>
-            <ul className="mt-3 text-sm">
+            <ul className="mt-2.5 text-sm">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="inline-flex min-h-11 items-center text-white/65 transition-colors hover:text-gold-soft">
+                  <Link href={link.href} className="inline-flex min-h-9 items-center text-white/65 transition-colors hover:text-gold-soft">
                     {link.label}
                   </Link>
                 </li>
@@ -69,7 +69,7 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="border-t border-white/10 py-6 text-center text-xs text-white/40">
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">
         © {year} {site.brand} — {t['footer.copyright']}
       </div>
     </footer>

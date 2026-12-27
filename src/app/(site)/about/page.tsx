@@ -89,7 +89,7 @@ export default function AboutPage() {
           {/* Text beside a photograph. The photograph sits beside the text rather
               than behind it: text over an image has to fight the image for
               legibility, and the paragraphs here are long. */}
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
             <Reveal>
               <div className="space-y-2.5">
                 {about.intro.map((paragraph, i) => (
@@ -114,12 +114,12 @@ export default function AboutPage() {
           </div>
 
           {/* Two pillars, so each takes half the row rather than leaving a gap. */}
-          <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {pillars.map((pillar) => (
               <Reveal key={pillar.label}>
-                <div className="card h-full p-8 sm:p-10">
+                <div className="card h-full p-6 sm:p-7">
                   <p className="eyebrow">{pillar.label}</p>
-                  <p className="mt-5 whitespace-pre-line text-lg leading-9 text-ink-soft">{pillar.text}</p>
+                  <p className="mt-3 whitespace-pre-line text-base leading-8 text-ink-soft sm:text-lg sm:leading-9">{pillar.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -132,10 +132,10 @@ export default function AboutPage() {
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">کادر علمی</p>
-            <p className="mt-5 max-w-3xl whitespace-pre-line leading-9 text-ink-soft">{about.facultyText}</p>
+            <p className="mt-3 max-w-3xl whitespace-pre-line leading-8 text-ink-soft">{about.facultyText}</p>
           </Reveal>
 
-          <div className="mt-10 space-y-10">
+          <div className="mt-6 space-y-7">
             {facultyGroups.map((group) => (
               <div key={group.title}>
                 <Reveal>
@@ -190,7 +190,7 @@ export default function AboutPage() {
           <div className="container-x">
             <Reveal>
               <p className="eyebrow">هیئت مؤسس</p>
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl">بنیان‌گذاران آکادمی</h2>
+              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl">بنیان‌گذاران آکادمی</h2>
             </Reveal>
             {USE_FLIP_CARDS ? (
               <TeamFlipCards
@@ -227,11 +227,11 @@ export default function AboutPage() {
       )}
 
       <section className={`section bg-white ${hasMiddleSections ? '' : '!pt-0'}`}>
-        <div className={`container-x grid gap-10 ${SHOW_SPONSORS ? 'lg:grid-cols-2' : ''}`}>
+        <div className={`container-x grid gap-6 ${SHOW_SPONSORS ? 'lg:grid-cols-2' : ''}`}>
           <Reveal>
-            <div className="card h-full p-8 sm:p-10">
+            <div className="card h-full p-6 sm:p-7">
               <p className="eyebrow">پارتنرهای آموزشی آکادمی ریتیل ایران</p>
-              <div className="mt-5 space-y-3 leading-9 text-ink-soft">
+              <div className="mt-3 space-y-2.5 leading-8 text-ink-soft">
                 {about.partnersText.map((line: string) => (
                   <p key={line} className="whitespace-pre-line">{line}</p>
                 ))}

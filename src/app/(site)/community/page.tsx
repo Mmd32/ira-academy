@@ -38,7 +38,7 @@ export default function CommunityPage() {
       />
 
       <section id="club" className="section bg-white">
-        <div className="container-x grid gap-12 lg:grid-cols-2">
+        <div className="container-x grid gap-8 lg:grid-cols-2">
           <div>
             <Reveal>
               <h2 className="text-3xl sm:text-4xl">باشگاه اعضای ARI</h2>
@@ -62,9 +62,9 @@ export default function CommunityPage() {
           </div>
 
           <Reveal>
-            <div id="join" className="card p-8">
+            <div id="join" className="card p-6 sm:p-7">
               <h3 className="text-lg font-extrabold text-ink">فرم درخواست عضویت</h3>
-              <p className="mb-6 mt-1 text-sm text-ink-mute">
+              <p className="mb-4 mt-1 text-sm text-ink-mute">
                 پس از بررسی، نتیجه از طریق تماس یا پیامک اعلام می‌شود.
               </p>
               <LeadForm
@@ -83,14 +83,14 @@ export default function CommunityPage() {
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">رویدادها</p>
-            <h2 className="mt-5 text-3xl sm:text-4xl">آلبوم رویدادهای آکادمی</h2>
-            <p className="mt-4 max-w-2xl text-ink-soft">
+            <h2 className="mt-3 text-2xl sm:text-3xl">آلبوم رویدادهای آکادمی</h2>
+            <p className="mt-2.5 max-w-2xl text-ink-soft">
               تصاویر رویدادها پس از هر برنامه در همین بخش منتشر می‌شود.
             </p>
           </Reveal>
 
           {SHOW_ALBUMS && (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {community.albums.map((album) => (
               <Reveal key={album.title}>
                 <div className="group relative aspect-[4/3] overflow-hidden rounded-2xl shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">

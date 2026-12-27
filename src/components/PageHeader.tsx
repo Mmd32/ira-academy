@@ -16,7 +16,7 @@ export function PageHeader({
   return (
     <header className="navy-stage relative overflow-hidden text-white">
       <div className="navy-grid absolute inset-0" aria-hidden />
-      <div className="container-x relative pb-8 pt-[calc(var(--nav-h)+1.5rem)] sm:pb-9">
+      <div className="container-x relative pb-6 pt-[calc(var(--nav-h)+1rem)] sm:pb-7">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

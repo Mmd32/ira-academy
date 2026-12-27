@@ -19,6 +19,8 @@ export const metadata: Metadata = {
 
 const registerCta =
   'rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-500';
+const moreCta =
+  'rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
 
 export default function StandardProgramsPage() {
   const standardCourses = getVisibleCourses().filter((course) => course.model === 'standard');
@@ -59,19 +61,35 @@ export default function StandardProgramsPage() {
                       {course.audience}
                     </span>
                     <h2 className="mt-3 text-base font-extrabold leading-8 text-ink">
-                      {course.title}
+                      <Link
+                        href={`/programs/${encodeURIComponent(course.id)}/`}
+                        className="transition-colors hover:text-brand"
+                      >
+                        {course.title}
+                      </Link>
                     </h2>
                     <CourseBlurb
                       text={course.blurb}
                       className="mt-2 flex-1 text-sm leading-7 text-ink-soft"
                     />
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-4">
                       <span className="text-xs font-semibold text-ink-mute">
                         {fa(course.sessions)} مبحث · {fa(course.hours)} ساعت
                       </span>
-                      <Link href={`/register/?course=${course.id}`} className={registerCta}>
-                        ثبت‌نام
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          href={`/programs/${encodeURIComponent(course.id)}/`}
+                          className={moreCta}
+                        >
+                          توضیحات بیشتر
+                        </Link>
+                        <Link
+                          href={`/register/?course=${encodeURIComponent(course.id)}`}
+                          className={registerCta}
+                        >
+                          ثبت‌نام
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </Reveal>
@@ -81,7 +99,7 @@ export default function StandardProgramsPage() {
 
           {/* Notification / Advisor box */}
           <Reveal delay={0.15}>
-            <div className="mt-16 overflow-hidden rounded-3xl border border-line bg-paper p-8 text-center sm:p-12">
+            <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-paper p-6 text-center sm:p-8">
               <h3 className="text-xl font-black text-ink sm:text-2xl">
                 نیاز به راهنمایی برای انتخاب دوره دارید؟
               </h3>

@@ -2,6 +2,7 @@ import { db, json } from './db';
 import { img } from './images';
 
 import type { Article, ArticleBlock } from '@/content/articles';
+import type { CourseDetails } from '@/content/course-details';
 import type { Course, CourseModel, ProgramModel, Seminar, Workshop } from '@/content/programs';
 import type { HeroSlide } from '@/content/hero';
 import type { GlossaryEntry } from '@/content/knowledge';
@@ -89,7 +90,27 @@ function toCourse(r: Row): Course {
     model: String(r.model) as CourseModel,
     enabled: Number(r.enabled) === 1,
     order: Number(r.position),
+    details: r.details ? json.parse<CourseDetails>(String(r.details), {}) : {},
   };
+}
+
+export function getCourseById(
+  id: string,
+  options: { includeDisabled?: boolean } = {},
+): Course | undefined {
+  const stmt = db().prepare(
+    `SELECT * FROM courses WHERE kind = 'course' AND id = ?${options.includeDisabled ? '' : ' AND enabled = 1'}`,
+  );
+  let row = stmt.get(id) as Row | undefined;
+  if (!row) {
+    try {
+      const decoded = decodeURIComponent(id);
+      if (decoded !== id) row = stmt.get(decoded) as Row | undefined;
+    } catch {
+      // Malformed percent-encoding in URL.
+    }
+  }
+  return row ? toCourse(row) : undefined;
 }
 
 /** Enabled courses, in panel order — the list the site renders. */

@@ -1,6 +1,7 @@
 import { db, json } from './db';
 
 import type { ArticleBlock } from '@/content/articles';
+import type { CourseDetails } from '@/content/course-details';
 
 /**
  * Writes for the panel. Reads live in content.ts; keeping the two apart means
@@ -95,6 +96,7 @@ export type CourseInput = {
   model: string;
   enabled: boolean;
   position: number;
+  details?: CourseDetails;
 };
 
 export function upsertCourse(input: CourseInput, originalId?: string): string {
@@ -114,12 +116,12 @@ export function upsertCourse(input: CourseInput, originalId?: string): string {
   d
     .prepare(
       `INSERT INTO courses
-         (id, kind, model, enabled, position, title, blurb, audience, sessions, hours, duration, type)
-       VALUES (@id, 'course', @model, @enabled, @position, @title, @blurb, @audience, @sessions, @hours, '', '')
+         (id, kind, model, enabled, position, title, blurb, audience, sessions, hours, duration, type, details)
+       VALUES (@id, 'course', @model, @enabled, @position, @title, @blurb, @audience, @sessions, @hours, '', '', @details)
        ON CONFLICT(id) DO UPDATE SET
          model = excluded.model, enabled = excluded.enabled, position = excluded.position,
          title = excluded.title, blurb = excluded.blurb, audience = excluded.audience,
-         sessions = excluded.sessions, hours = excluded.hours`,
+         sessions = excluded.sessions, hours = excluded.hours, details = excluded.details`,
     )
     .run({
       id: finalId,
@@ -131,6 +133,7 @@ export function upsertCourse(input: CourseInput, originalId?: string): string {
       audience: input.audience,
       sessions: input.sessions,
       hours: input.hours,
+      details: json.stringify(input.details ?? {}),
     });
 
   return finalId;

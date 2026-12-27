@@ -38,6 +38,8 @@ export const metadata: Metadata = {
 
 const registerCta =
   'rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-500';
+const moreCta =
+  'rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
 
 export default function ProgramsPage() {
   const SHOW_FEATURED = isOn('programs.featured');
@@ -72,7 +74,7 @@ export default function ProgramsPage() {
 
       {SHOW_FEATURED && <FeaturedCourse />}
 
-      <section id="courses" className="section !pt-8 sm:!pt-10 bg-white">
+      <section id="courses" className="section !pt-6 sm:!pt-8 bg-white">
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">{ui('programs.courses.eyebrow')}</p>
@@ -88,7 +90,7 @@ export default function ProgramsPage() {
           </Reveal>
 
           {SHOW_LEGACY_MODELS && (
-            <div className="mt-16 space-y-4">
+            <div className="mt-8 space-y-4">
               {programModels.map((model, i) => {
                 const modelCourses = visibleCourses.filter((course) => course.model === model.id);
 
@@ -151,16 +153,24 @@ export default function ProgramsPage() {
                                   {course.title}
                                 </h4>
                                 <CourseBlurb text={course.blurb} className="mt-2 flex-1 text-sm leading-7 text-ink-soft" />
-                                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                                <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-4">
                                   <span className="text-xs font-semibold text-ink-mute">
                                     {fa(course.sessions)} مبحث · {fa(course.hours)} ساعت
                                   </span>
-                                  <Link
-                                    href={`/register/?course=${course.id}`}
-                                    className={registerCta}
-                                  >
-                                    ثبت‌نام
-                                  </Link>
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <Link
+                                      href={`/programs/${encodeURIComponent(course.id)}/`}
+                                      className={moreCta}
+                                    >
+                                      توضیحات بیشتر
+                                    </Link>
+                                    <Link
+                                      href={`/register/?course=${encodeURIComponent(course.id)}`}
+                                      className={registerCta}
+                                    >
+                                      ثبت‌نام
+                                    </Link>
+                                  </div>
                                 </div>
                               </div>
                             ))}
@@ -181,9 +191,9 @@ export default function ProgramsPage() {
           <div className="container-x">
             <Reveal>
               <p className="eyebrow">کارگاه‌ها</p>
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl">مهارت‌محور و فشرده</h2>
+              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl">مهارت‌محور و فشرده</h2>
             </Reveal>
-            <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
               {workshops.map((workshop) => (
                 <Reveal key={workshop.id} className="h-full">
                   <div className="card flex h-full flex-col p-6">
@@ -208,9 +218,9 @@ export default function ProgramsPage() {
           <div className="container-x">
             <Reveal>
               <p className="eyebrow">سمینارها و وبینارها</p>
-              <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl">رویدادهای دانشی آکادمی</h2>
+              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl">رویدادهای دانشی آکادمی</h2>
             </Reveal>
-            <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-2">
+            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-2">
               {seminars.map((seminar) => (
                 <Reveal key={seminar.id} className="h-full">
                   <div className="card flex h-full items-center justify-between gap-4 p-6">

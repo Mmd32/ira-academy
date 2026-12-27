@@ -23,7 +23,7 @@ export function FeaturedCourse() {
       <div className="container-x">
         <Reveal>
           <article className="overflow-hidden rounded-3xl border border-line bg-white shadow-lift lg:grid lg:grid-cols-[1fr_24rem]">
-            <div className="p-8 sm:p-10 lg:p-12">
+            <div className="p-6 sm:p-8 lg:p-9">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="rounded-full bg-gold/15 px-3 py-1 text-[11px] font-black text-gold">
                   {eyebrow}
@@ -38,7 +38,7 @@ export function FeaturedCourse() {
               </h2>
               <p className="mt-4 max-w-2xl leading-8 text-ink-soft">{blurb}</p>
 
-              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
                 {highlights.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm leading-7 text-ink-soft">
                     <span className="mt-1.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-gold/50 bg-gold/10 text-[10px] font-black text-gold">
@@ -49,7 +49,7 @@ export function FeaturedCourse() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 border-t border-line pt-6">
+              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-line pt-5">
                 <span className="text-sm font-semibold text-ink-mute">
                   {stat(sessions)} مبحث · {stat(hours)} ساعت
                 </span>
@@ -57,15 +57,15 @@ export function FeaturedCourse() {
                   <Link href={`/register/?course=${featuredCourse.id}`} className="btn-gold">
                     ثبت‌نام در دوره
                   </Link>
-                  <Link href="/contact/#advisors" className="btn-secondary">
-                    مشاوره +
+                  <Link href={`/programs/${encodeURIComponent(featuredCourse.id)}/`} className="btn-secondary">
+                    توضیحات بیشتر
                   </Link>
                 </span>
               </div>
             </div>
 
             {/* The academy's own mark, now that the course runs under its name alone. */}
-            <div className="navy-stage relative grid place-items-center p-10">
+            <div className="navy-stage relative grid place-items-center p-7 sm:p-8">
               <div className="navy-grid absolute inset-0" aria-hidden />
 
               <div className="relative text-center">

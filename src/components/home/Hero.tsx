@@ -26,7 +26,7 @@ function Scene3D({ fallback }: { fallback: string }) {
 
   return (
     <div
-      className="scene relative mx-auto h-[380px] w-full max-w-[460px] select-none sm:h-[440px]"
+      className="scene relative mx-auto h-[320px] w-full max-w-[440px] select-none sm:h-[370px]"
       onMouseMove={(e) => {
         if (reduced) return;
         const rect = e.currentTarget.getBoundingClientRect();
@@ -227,8 +227,8 @@ export function Hero({
     >
       <div className="navy-grid absolute inset-0" aria-hidden />
 
-      <div className="container-x relative pt-[calc(var(--nav-h)+2.5rem)]">
-        <div className="relative min-h-[560px] sm:min-h-[520px]">
+      <div className="container-x relative pt-[calc(var(--nav-h)+1.25rem)]">
+        <div className="relative min-h-[430px] sm:min-h-[420px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={slide.id}
@@ -236,7 +236,7 @@ export function Hero({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: reduced ? 0 : 40 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="grid items-center gap-10 pb-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14"
+              className="grid items-center gap-6 pb-6 lg:grid-cols-[1.1fr_1fr] lg:gap-10"
             >
               <div>
                 <p className="eyebrow-light flex items-center gap-3">
@@ -256,10 +256,10 @@ export function Hero({
                     </span>
                   ))}
                 </h1>
-                <p className="mt-5 max-w-2xl text-base/8 text-white/65 sm:text-lg/9 lg:text-base/8">
+                <p className="mt-4 max-w-2xl text-base/8 text-white/65 sm:text-lg/9 lg:text-base/8">
                   {slide.lead}
                 </p>
-                <div className="mt-8 flex flex-wrap items-center gap-4">
+                <div className="mt-6 flex flex-wrap items-center gap-3.5">
                   {/* Swapped order: معرفی on the right, مشاهده دوره‌ها on the left */}
                   {slide.secondary?.href && (
                     <Link href={slide.secondary.href} className="btn-ghost-light min-w-[9.5rem]">

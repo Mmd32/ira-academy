@@ -41,11 +41,11 @@ export default function CorporatePage() {
       <section className="section bg-white">
         <div className="container-x">
           {/* Text beside a photograph — beside, not behind, so the paragraphs stay legible. */}
-          <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
             <Reveal>
               <p className="eyebrow">اهمیت و مزایا</p>
-              <h2 className="mt-5 text-3xl sm:text-4xl">چرا آموزش سازمانیِ ویژه‌سازی‌شده؟</h2>
-              <div className="mt-4 space-y-2.5 leading-8 text-ink-soft">
+              <h2 className="mt-3 text-2xl sm:text-3xl">چرا آموزش سازمانیِ ویژه‌سازی‌شده؟</h2>
+              <div className="mt-3 space-y-2.5 leading-8 text-ink-soft">
                 {corporate.intro.map((paragraph: string, i: number) => (
                   <p key={i}>{paragraph}</p>
                 ))}
@@ -65,10 +65,10 @@ export default function CorporatePage() {
             </Reveal>
           </div>
 
-          <div className="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {corporate.benefits.map((benefit, i) => (
               <Reveal key={benefit.title} className="h-full">
-                <div className="card flex h-full flex-col p-6">
+                <div className="card flex h-full flex-col p-5">
                   <span className="text-2xl font-black text-gold">
                     {fa(String(i + 1).padStart(2, '0'))}
                   </span>
@@ -81,9 +81,9 @@ export default function CorporatePage() {
         </div>
       </section>
 
-      <section id="request" className="navy-stage relative overflow-hidden py-24 text-white">
+      <section id="request" className="navy-stage relative overflow-hidden py-11 sm:py-14 text-white">
         <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
+        <div className="container-x relative grid items-center gap-8 lg:grid-cols-2">
           <Reveal>
             <div>
               <p className="eyebrow-light flex items-center gap-3">
@@ -108,8 +108,8 @@ export default function CorporatePage() {
           </Reveal>
 
           <Reveal>
-            <div className="rounded-3xl bg-white p-8 text-ink shadow-lift">
-              <h3 className="mb-6 text-lg font-extrabold text-ink">فرم درخواست</h3>
+            <div className="rounded-3xl bg-white p-6 text-ink shadow-lift sm:p-7">
+              <h3 className="mb-4 text-lg font-extrabold text-ink">فرم درخواست</h3>
               <LeadForm
                 subject="درخواست آموزش سازمانی"
                 cta="درخواست جلسه نیازسنجی"

@@ -1,3 +1,5 @@
+import type { CourseDetails } from './course-details';
+
 /** How a programme is delivered — the top-level grouping on /programs. */
 export type CourseModel = 'standard' | 'organization' | 'institute' | 'university';
 
@@ -15,6 +17,8 @@ export type Course = {
   enabled?: boolean;
   /** Lower sorts first on /programs. */
   order?: number;
+  /** Rich landing-page content edited from /admin/courses/edit/. */
+  details?: CourseDetails;
 };
 
 export type Workshop = { id: string; title: string; blurb: string; duration: string };

@@ -11,7 +11,7 @@ import { ui } from '@/server/ui';
 export function CourseMarquee() {
   const visibleCourses = getVisibleCourses();
   return (
-    <section className="border-b border-line bg-white py-6">
+    <section className="border-b border-line bg-white py-4">
       <Marquee speed={55}>
         {visibleCourses.map((course) => (
           <div
@@ -84,15 +84,15 @@ export function SectionsGrid() {
       <div className="container-x">
         <Reveal>
           <p className="eyebrow">{ui('home.sections.eyebrow')}</p>
-          <h2 className="mt-5 text-[clamp(1.1rem,3.6vw,2.1rem)] sm:whitespace-nowrap">{ui('home.sections.title')}</h2>
+          <h2 className="mt-3 text-[clamp(1.1rem,3.6vw,2.1rem)] sm:whitespace-nowrap">{ui('home.sections.title')}</h2>
         </Reveal>
 
-        <div className="mt-12 grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map((section, i) => (
             <Reveal key={section.href} delay={(i % 3) * 0.08} className="h-full">
               <Link
                 href={section.href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-lift"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-lift"
               >
                 <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-l from-transparent via-gold/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 <div className="text-2xl font-black text-brand/15 transition-colors duration-300 group-hover:text-gold">
@@ -121,7 +121,7 @@ export function ArticlesPreview() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="eyebrow">{ui('home.articles.eyebrow')}</p>
-              <h2 className="mt-5 text-3xl sm:text-4xl">{ui('home.articles.title')}</h2>
+              <h2 className="mt-3 text-3xl sm:text-4xl">{ui('home.articles.title')}</h2>
             </div>
             <Link href="/articles/" className="btn-secondary !py-2.5 text-xs">
               {ui('home.articles.all')}
@@ -129,7 +129,7 @@ export function ArticlesPreview() {
           </div>
         </Reveal>
 
-        <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+        <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
           {posts.map((post, i) => (
             <Reveal key={post.slug} delay={0.08 * i} className="h-full">
               <Link
@@ -168,7 +168,7 @@ export function ArticlesPreview() {
 
 export function NewsTicker() {
   return (
-    <section className="border-b border-line bg-white py-5">
+    <section className="border-b border-line bg-white py-3.5">
       <div className="container-x mb-3 flex items-center gap-3">
         <span className="rounded-full bg-gold/15 px-3 py-1 text-[11px] font-black text-gold">
           {ui('home.news.title')}
@@ -193,12 +193,12 @@ export function NewsTicker() {
 
 export function HomeCta() {
   return (
-    <section className="navy-stage relative overflow-hidden py-20 text-white">
+    <section className="navy-stage relative overflow-hidden py-11 sm:py-12 text-white">
       <div className="navy-grid absolute inset-0" aria-hidden />
-      <div className="container-x relative grid items-center gap-8 lg:grid-cols-2">
+      <div className="container-x relative grid items-center gap-6 lg:grid-cols-2">
         <Reveal>
-          <h2 className="text-3xl text-white sm:text-4xl">{ui('home.cta.title')}</h2>
-          <p className="mt-4 max-w-lg leading-9 text-white/65">{ui('home.cta.text')}</p>
+          <h2 className="text-2xl text-white sm:text-3xl">{ui('home.cta.title')}</h2>
+          <p className="mt-3 max-w-lg leading-8 text-white/65">{ui('home.cta.text')}</p>
         </Reveal>
         <Reveal delay={0.15}>
           <div className="flex flex-wrap items-center gap-4 lg:justify-end">

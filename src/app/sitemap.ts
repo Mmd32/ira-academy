@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { getArticles, getContentUpdatedAt } from '@/server/content';
+import { getArticles, getContentUpdatedAt, getVisibleCourses } from '@/server/content';
 import { listPeople } from '@/server/people';
 import { siteUrl } from '@/lib/site-url';
 
@@ -13,6 +13,7 @@ export const dynamic = 'force-dynamic';
 const routes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
   { path: '/', priority: 1.0, changeFrequency: 'weekly' },
   { path: '/programs/', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/programs/standard/', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/register/', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/corporate/', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/knowledge/', priority: 0.8, changeFrequency: 'weekly' },
@@ -32,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency,
       priority,
+    })),
+    ...getVisibleCourses().map((c) => ({
+      url: `${siteUrl}/programs/${encodeURIComponent(c.id)}/`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
     ...listPeople({ onlyVisible: true }).map((p) => ({
       url: `${siteUrl}/team/${p.slug}/`,

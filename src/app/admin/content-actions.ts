@@ -16,6 +16,7 @@ import {
 } from '@/server/content-write';
 
 import type { ArticleBlock } from '@/content/articles';
+import type { CourseDetails, CourseSyllabusItem } from '@/content/course-details';
 
 function requireUser() {
   if (!currentUser()) redirect('/admin/login/');
@@ -114,13 +115,59 @@ export async function deleteArticleAction(formData: FormData) {
   revalidatePath('/articles');
 }
 
+function parseLines(raw: string): string[] {
+  return raw
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
+}
+
+function parseSyllabus(raw: string): CourseSyllabusItem[] {
+  const modules: CourseSyllabusItem[] = [];
+  let current: CourseSyllabusItem | null = null;
+  for (const line of parseLines(raw)) {
+    if (line.startsWith('#')) {
+      const title = line.replace(/^#+\s*/, '').trim();
+      if (title) {
+        current = { title, items: [] };
+        modules.push(current);
+      }
+    } else {
+      if (!current) {
+        current = { title: 'سرفصل‌های دوره', items: [] };
+        modules.push(current);
+      }
+      current.items.push(line.replace(/^[•\-✓]\s*/, '').trim());
+    }
+  }
+  return modules;
+}
+
 export async function saveCourseAction(formData: FormData) {
   requireUser();
 
   const id = normalizeSlug(str(formData, 'id'));
   if (!id) return;
+  const originalId = str(formData, 'originalId') || undefined;
 
-  upsertCourse(
+  const details: CourseDetails = {
+    badge: str(formData, 'badge'),
+    about: str(formData, 'about'),
+    price: str(formData, 'price'),
+    startDate: str(formData, 'startDate'),
+    schedule: str(formData, 'schedule'),
+    format: str(formData, 'format'),
+    certificateTitle: str(formData, 'certificateTitle'),
+    certificateText: str(formData, 'certificateText'),
+    certificateImage: safeImage(str(formData, 'certificateImage')),
+    instructorSlug: str(formData, 'instructorSlug'),
+    syllabus: parseSyllabus(str(formData, 'syllabus')),
+    audiences: parseLines(str(formData, 'audiences')),
+    goals: parseLines(str(formData, 'goals')),
+  };
+
+  const savedId = upsertCourse(
     {
       id,
       title: str(formData, 'title'),
@@ -131,13 +178,19 @@ export async function saveCourseAction(formData: FormData) {
       model: str(formData, 'model') || 'standard',
       enabled: on(formData, 'enabled'),
       position: num(formData, 'position'),
+      details,
     },
-    str(formData, 'originalId') || undefined,
+    originalId,
   );
 
   touchContent();
   revalidatePath('/admin/courses');
   revalidatePath('/programs');
+  revalidatePath('/programs/standard');
+  revalidatePath(`/programs/${encodeURIComponent(savedId)}`);
+  if (originalId && originalId !== savedId) {
+    revalidatePath(`/programs/${encodeURIComponent(originalId)}`);
+  }
   revalidatePath('/');
   redirect('/admin/courses/');
 }

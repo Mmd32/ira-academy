@@ -46,7 +46,7 @@ export default function KnowledgePage() {
           <Reveal>
             <p className="eyebrow">جدیدترین اخبار صنعت ریتیل</p>
           </Reveal>
-          <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+          <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
             {news.map((item) => (
               <Reveal key={item.id} className="h-full">
                 <div className="card flex h-full flex-col p-6">
@@ -75,7 +75,7 @@ export default function KnowledgePage() {
           </Reveal>
 
           {/* Published articles first, then the ones still being written. */}
-          <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+          <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
             {posts.map((post) => (
               <Reveal key={post.slug} className="h-full">
                 <Link
@@ -118,7 +118,7 @@ export default function KnowledgePage() {
           <Reveal>
             <p className="eyebrow">ویدیو و پادکست</p>
           </Reveal>
-          <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+          <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
             {media.map((item) => (
               <Reveal key={item.id} className="h-full">
                 <div className="group flex h-full items-center gap-4 rounded-2xl border border-line bg-paper p-5 transition-all duration-300 hover:border-brand-400/50 hover:shadow-card">
@@ -160,9 +160,9 @@ export default function KnowledgePage() {
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">ابزارهای کاربردی</p>
-            <h2 className="mt-5 text-3xl sm:text-4xl">دانلود ابزار و قالب</h2>
+            <h2 className="mt-3 text-2xl sm:text-3xl">دانلود ابزار و قالب</h2>
           </Reveal>
-          <div className="mt-10 grid auto-rows-fr gap-5 md:grid-cols-3">
+          <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
             {toolkits.map((kit) => (
               <Reveal key={kit.id} className="h-full">
                 <div className="card flex h-full flex-col p-6">
@@ -191,9 +191,9 @@ export default function KnowledgePage() {
         <div className="container-x">
           <Reveal>
             <p className="eyebrow">لغت‌نامه ریتیل</p>
-            <h2 className="mt-5 text-3xl sm:text-4xl">واژه‌ها را دقیق بشناسیم</h2>
+            <h2 className="mt-3 text-2xl sm:text-3xl">واژه‌ها را دقیق بشناسیم</h2>
           </Reveal>
-          <div className="mt-10 grid gap-4 md:grid-cols-2">
+          <div className="mt-6 grid gap-3.5 md:grid-cols-2">
             {glossary.map((entry) => (
               <Reveal key={entry.term}>
                 <div className="flex items-start gap-4 rounded-2xl border border-line bg-paper p-5">

@@ -116,7 +116,7 @@ export default function ArticlePage({ params }: Props) {
 
       <header className="navy-stage relative overflow-hidden text-white">
         <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative pb-14 pt-[calc(var(--nav-h)+3.5rem)]">
+        <div className="container-x relative pb-8 pt-[calc(var(--nav-h)+1.5rem)]">
           <nav aria-label="مسیر" className="eyebrow-light flex flex-wrap items-center gap-3">
             <Link href="/" className="text-white/50 transition-colors hover:text-gold-soft">
               خانه
@@ -224,17 +224,17 @@ export default function ArticlePage({ params }: Props) {
             <img
               src={article.cover.src}
               alt={article.cover.alt}
-              className="mx-auto mt-12 aspect-[16/9] w-full max-w-4xl rounded-3xl object-cover shadow-lift"
+              className="mx-auto mt-7 aspect-[16/9] w-full max-w-4xl rounded-3xl object-cover shadow-lift"
               loading="eager"
             />
           </Reveal>
 
-          <div className="mx-auto mt-14 max-w-3xl">
+          <div className="mx-auto mt-8 max-w-3xl">
             {rest.map((block, i) => {
               if (block.type === 'h2') {
                 return (
                   <Reveal key={i}>
-                    <h2 className="mt-14 text-balance text-[1.375rem]/[1.6] font-extrabold text-ink sm:text-[1.625rem]/[1.55]">
+                    <h2 className="mt-8 text-balance text-[1.375rem]/[1.6] font-extrabold text-ink sm:text-[1.625rem]/[1.55]">
                       {block.text}
                     </h2>
                   </Reveal>
@@ -272,7 +272,7 @@ export default function ArticlePage({ params }: Props) {
               if (block.type === 'image') {
                 return (
                   <Reveal key={i}>
-                    <figure className="my-12">
+                    <figure className="my-7">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={block.src}
@@ -317,7 +317,7 @@ export default function ArticlePage({ params }: Props) {
           </Reveal>
 
           <Reveal>
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
               {others.slice(0, 2).map((other) => (
                 <Link
                   key={other.slug}

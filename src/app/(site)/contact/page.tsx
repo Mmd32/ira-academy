@@ -46,9 +46,9 @@ export default function ContactPage() {
       <PageHeader eyebrow={ui('page.contact.eyebrow')} title={ui('page.contact.title')} />
 
       <section className="section bg-white">
-        <div className="container-x grid items-start gap-8 lg:grid-cols-3">
+        <div className="container-x grid items-start gap-5 lg:grid-cols-3">
           <Reveal>
-            <div className="card p-7">
+            <div className="card p-5 sm:p-6">
               <p className="eyebrow">نشانی دفتر آکادمی</p>
               <p className="mt-5 text-sm leading-8 text-ink-soft">{site.address}</p>
               <div className="mt-5 overflow-hidden rounded-2xl border border-line bg-paper">
@@ -90,7 +90,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal>
-            <div className="card p-7">
+            <div className="card p-5 sm:p-6">
               <p className="eyebrow">اطلاعات تماس</p>
               {/*
                 Label above value, both aligned to the right. Pushing the value
@@ -139,7 +139,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal>
-            <div id="advisors" className="card p-7">
+            <div id="advisors" className="card p-5 sm:p-6">
               <p className="eyebrow">ارتباط با مشاوران آکادمی</p>
               <p className="mb-5 mt-2 text-xs leading-6 text-ink-mute">
                 برای انتخاب دوره‌ مناسب، در کنارتان هستیم.
@@ -159,7 +159,7 @@ export default function ContactPage() {
           <Reveal>
             <p className="eyebrow">پرسش‌های متداول</p>
           </Reveal>
-          <div className="mx-auto mt-10 grid max-w-3xl gap-3">
+          <div className="mx-auto mt-6 grid max-w-3xl gap-3">
             {contact.faqs.map((faq) => (
               <details key={faq.q} className="card group p-0">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-extrabold text-ink [&::-webkit-details-marker]:hidden">
@@ -179,9 +179,9 @@ export default function ContactPage() {
       </section>
 
       <section className="section bg-white">
-        <div className="container-x grid gap-8 lg:grid-cols-2">
+        <div className="container-x grid gap-5 lg:grid-cols-2">
           <Reveal>
-            <div id="teach" className="navy-stage relative overflow-hidden rounded-3xl p-8 text-white">
+            <div id="teach" className="navy-stage relative overflow-hidden rounded-3xl p-6 text-white sm:p-7">
               <div className="navy-grid absolute inset-0" aria-hidden />
               <div className="relative">
                 <p className="eyebrow-light">
@@ -200,7 +200,7 @@ export default function ContactPage() {
           </Reveal>
 
           <Reveal>
-            <div id="partner" className="card flex h-full flex-col p-8">
+            <div id="partner" className="card flex h-full flex-col p-6 sm:p-7">
               <p className="eyebrow">مشارکت و همکاری</p>
               <div className="mt-4 flex-1 leading-8 text-ink-soft">
                 <p>{contact.partnerLines.join(' ')}</p>
