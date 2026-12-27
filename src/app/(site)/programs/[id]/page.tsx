@@ -381,16 +381,25 @@ export default function CourseLandingPage({ params }: Props) {
             open
             className="group overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/50 [&::-webkit-details-marker]:hidden">
-              <div>
-                <p className="text-[11px] font-bold text-brand">مناسب برای چه کسانی؟</p>
-                <h2 className="mt-0.5 text-lg font-black text-ink">مخاطبین دوره</h2>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+              <div className="flex items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold text-brand">مناسب برای چه کسانی؟</p>
+                  <h2 className="text-base font-black text-ink sm:text-lg">مخاطبین دوره</h2>
+                </div>
               </div>
               <span
                 aria-hidden
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-xs text-ink-mute transition-transform duration-200 group-open:rotate-180 group-open:border-brand/30 group-open:bg-brand/5 group-open:text-brand"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-line bg-white text-ink-mute transition-all duration-200 group-open:rotate-180 group-open:border-brand/25 group-open:bg-brand/10 group-open:text-brand"
               >
-                ▾
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
               </span>
             </summary>
             <ul className="divide-y divide-line/60 px-6 py-2">
@@ -399,7 +408,11 @@ export default function CourseLandingPage({ params }: Props) {
                   key={i}
                   className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
                 >
-                  <span className="mt-1 shrink-0 text-xs font-black text-brand">←</span>
+                  <span className="mt-1.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+                    <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.8" aria-hidden>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -412,16 +425,25 @@ export default function CourseLandingPage({ params }: Props) {
             open
             className="group scroll-mt-36 overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/50 [&::-webkit-details-marker]:hidden">
-              <div>
-                <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
-                <h2 className="mt-0.5 text-lg font-black text-ink">اهداف دوره</h2>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+              <div className="flex items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
+                  <h2 className="text-base font-black text-ink sm:text-lg">اهداف دوره</h2>
+                </div>
               </div>
               <span
                 aria-hidden
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-xs text-ink-mute transition-transform duration-200 group-open:rotate-180 group-open:border-gold/50 group-open:bg-gold/10 group-open:text-gold"
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-line bg-white text-ink-mute transition-all duration-200 group-open:rotate-180 group-open:border-gold/40 group-open:bg-gold/15 group-open:text-gold"
               >
-                ▾
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
               </span>
             </summary>
             <ul className="divide-y divide-line/60 px-6 py-2">
@@ -430,7 +452,7 @@ export default function CourseLandingPage({ params }: Props) {
                   key={i}
                   className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
                 >
-                  <span className="mt-0.5 shrink-0 font-mono text-xs font-black text-gold">
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold/15 font-mono text-[11px] font-black text-ink">
                     {fa(String(i + 1).padStart(2, '0'))}
                   </span>
                   <span>{goal}</span>
