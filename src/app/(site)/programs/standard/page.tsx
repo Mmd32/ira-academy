@@ -1,30 +1,47 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+
 import { PageHeader } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
-import { CourseBlurb } from '@/components/CourseBlurb';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbSchema, courseListSchema } from '@/lib/seo';
-import { fa } from '@/lib/text';
+import { StandardCourseGrid, type StandardCourseItem } from '@/components/programs/StandardCourseGrid';
+import { resolveCourseDetails } from '@/content/course-details';
 import { getSite, getVisibleCourses } from '@/server/content';
+import { breadcrumbSchema, courseListSchema } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
+  title: 'دوره‌های استاندارد (Retail PRO)',
   description:
-    'دوره‌های آموزشی استاندارد آکادمی ریتیل ایران؛ دوره‌های عمومی آکادمی با سرفصل ثابت و ثبت‌نام آزاد.',
-  title: 'دوره‌های استاندارد',
+    'دوره‌های عمومی و استاندارد آکادمی ریتیل ایران با سرفصل‌های مشخص، رویکرد کاملاً عملی و امکان ثبت‌نام آزاد.',
   alternates: { canonical: '/programs/standard/' },
 };
 
-const registerCta =
-  'inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-xs font-bold text-white transition-colors hover:bg-brand-500';
-const moreCta =
-  'inline-flex h-9 items-center justify-center rounded-full border border-line bg-paper px-3.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
-
 export default function StandardProgramsPage() {
-  const standardCourses = getVisibleCourses().filter((course) => course.model === 'standard');
+  const standardCourses = getVisibleCourses().filter((c) => c.model === 'standard');
   const site = getSite();
+
+  const items: StandardCourseItem[] = standardCourses.map((c) => {
+    const d = resolveCourseDetails(c.id, c.blurb, c.audience, c.details);
+    const keywords = [
+      d.badge ?? '',
+      d.about,
+      d.format,
+      ...d.audiences,
+      ...d.goals,
+      ...d.syllabus.flatMap((m) => [m.title, ...m.items]),
+    ].join(' ');
+    return {
+      id: c.id,
+      title: c.title,
+      blurb: c.blurb,
+      audience: c.audience,
+      sessions: c.sessions,
+      hours: c.hours,
+      keywords,
+    };
+  });
 
   return (
     <>
@@ -38,86 +55,37 @@ export default function StandardProgramsPage() {
       />
 
       <PageHeader
-        eyebrow="Retail PRO · برنامه‌های آموزشی"
+        eyebrow="Retail PRO"
         title="دوره‌های استاندارد"
-        lead="دوره‌های عمومی آکادمی ریتیل ایران با سرفصل ثابت و ثبت‌نام آزاد. کنار هر دوره لینک مستقیم ثبت‌نام همان برنامه قرار دارد."
+        lead="دوره‌های عمومی آکادمی با سرفصل ثابت، رویکرد کاملاً عملی و ثبت‌نام آزاد."
       />
 
       <section className="section bg-white">
         <div className="container-x">
-          {standardCourses.length === 0 ? (
-            <Reveal>
-              <p className="py-8 text-center text-sm text-ink-mute">
-                در حال حاضر دوره‌ای در این بخش فعال نیست.
-              </p>
-            </Reveal>
+          {items.length === 0 ? (
+            <p className="py-12 text-center text-sm text-ink-mute">
+              دوره‌های این بخش به‌زودی اعلام می‌شود.
+            </p>
           ) : (
-            <div className="grid auto-rows-fr gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {standardCourses.map((course, idx) => (
-                <Reveal key={course.id} delay={(idx % 3) * 0.06} className="h-full">
-                  <div className="group/card relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-lift">
-                    <span className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-l from-transparent via-gold/70 to-transparent opacity-0 transition-opacity duration-300 group-hover/card:opacity-100" />
-                    <span className="w-fit rounded-full border border-brand/10 bg-brand/5 px-3 py-1 text-[10px] font-bold text-brand-600">
-                      {course.audience}
-                    </span>
-                    <h2 className="mt-3 text-base font-extrabold leading-8 text-ink">
-                      <Link
-                        href={`/programs/${encodeURIComponent(course.id)}/`}
-                        className="transition-colors hover:text-brand"
-                      >
-                        {course.title}
-                      </Link>
-                    </h2>
-                    <CourseBlurb
-                      text={course.blurb}
-                      className="mt-2 flex-1 text-sm leading-7 text-ink-soft"
-                    />
-                    <div className="mt-5 space-y-3 border-t border-line pt-4">
-                      <span className="block text-xs font-semibold text-ink-mute">
-                        {fa(course.sessions)} مبحث · {fa(course.hours)} ساعت
-                      </span>
-                      <div className="grid grid-cols-2 gap-2">
-                        <Link
-                          href={`/programs/${encodeURIComponent(course.id)}/`}
-                          className={moreCta}
-                        >
-                          توضیحات بیشتر
-                        </Link>
-                        <Link
-                          href={`/register/?course=${encodeURIComponent(course.id)}`}
-                          className={registerCta}
-                        >
-                          ثبت‌نام
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <StandardCourseGrid courses={items} />
           )}
 
-          {/* Notification / Advisor box */}
+          {/* Back / Advisor CTA */}
           <Reveal delay={0.15}>
             <div className="mt-10 overflow-hidden rounded-3xl border border-line bg-paper p-6 text-center sm:p-8">
-              <h3 className="text-xl font-black text-ink sm:text-2xl">
-                نیاز به راهنمایی برای انتخاب دوره دارید؟
+              <p className="text-xs font-bold text-brand">نیاز به راهنمایی دارید؟</p>
+              <h3 className="mt-2 text-lg font-black text-ink sm:text-xl">
+                مطمئن نیستید کدام دوره برای شما مناسب‌تر است؟
               </h3>
               <p className="mx-auto mt-3 max-w-xl !text-center text-xs leading-7 text-ink-soft sm:text-sm">
-                با مشاوران آموزش آکادمی ریتیل ایران در ارتباط باشید تا متناسب با جایگاه شغلی و مسیر حرفه‌ای شما، دوره مناسب معرفی شود.
+                مشاوران آموزشی آکادمی ریتیل ایران بر اساس نقش شغلی و تجربه شما، بهترین مسیر یادگیری را پیشنهاد می‌دهند.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  href="/contact/#advisors"
-                  className="rounded-full bg-brand px-7 py-3 text-xs font-bold text-white shadow-card transition-all duration-300 hover:bg-brand-500 hover:shadow-lift"
-                >
-                  ارتباط با مشاوران آکادمی
+                <Link href="/contact/#advisors" className="btn-primary !px-6 !py-2.5 text-xs">
+                  مشاوره رایگان
                 </Link>
-                <Link
-                  href="/programs/"
-                  className="rounded-full border border-line bg-white px-7 py-3 text-xs font-bold text-ink transition-colors hover:border-brand hover:text-brand"
-                >
-                  بازگشت به همه برنامه‌ها
+                <Link href="/programs/" className="btn-secondary !px-6 !py-2.5 text-xs">
+                  بازگشت به برنامه‌های آموزشی
                 </Link>
               </div>
             </div>
