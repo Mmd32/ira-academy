@@ -15,6 +15,8 @@ import { PageHeader, ComingSoon } from '@/components/PageHeader';
 import { Reveal } from '@/components/Reveal';
 import { FeaturedCourse } from '@/components/programs/FeaturedCourse';
 import { CourseFlipCards } from '@/components/programs/CourseFlipCards';
+import { CourseSearch, type SearchableCourse } from '@/components/programs/CourseSearch';
+import { resolveCourseDetails } from '@/content/course-details';
 import {
   workshops,
   seminars,
@@ -56,6 +58,29 @@ export default function ProgramsPage() {
   const seminars = getSeminars();
   const site = getSite();
 
+  const modelTitleById = new Map(programModels.map((m) => [m.id, m.title]));
+  const searchableCourses: SearchableCourse[] = visibleCourses.map((c) => {
+    const d = resolveCourseDetails(c.id, c.blurb, c.audience, c.details);
+    const keywords = [
+      d.badge ?? '',
+      d.about,
+      d.format,
+      ...d.audiences,
+      ...d.goals,
+      ...d.syllabus.flatMap((m) => [m.title, ...m.items]),
+    ].join(' ');
+    return {
+      id: c.id,
+      title: c.title,
+      blurb: c.blurb,
+      audience: c.audience,
+      sessions: c.sessions,
+      hours: c.hours,
+      modelLabel: modelTitleById.get(c.model) ?? 'دوره‌های استاندارد',
+      keywords,
+    };
+  });
+
   return (
     <>
       <JsonLd data={courseListSchema(visibleCourses, site)} />
@@ -82,6 +107,8 @@ export default function ProgramsPage() {
           </Reveal>
 
           {SHOW_FLIP_CARDS && <CourseFlipCards />}
+
+          <CourseSearch courses={searchableCourses} />
 
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-2xl text-sm leading-7 text-ink-soft sm:mt-8 sm:text-base">
