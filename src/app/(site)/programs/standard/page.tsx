@@ -24,13 +24,17 @@ export default function StandardProgramsPage() {
 
   const items: StandardCourseItem[] = standardCourses.map((c) => {
     const d = resolveCourseDetails(c.id, c.blurb, c.audience, c.details);
+    const topics = [
+      ...d.syllabus.map((m) => m.title),
+      ...d.syllabus.flatMap((m) => m.items),
+    ];
     const keywords = [
       d.badge ?? '',
       d.about,
       d.format,
       ...d.audiences,
       ...d.goals,
-      ...d.syllabus.flatMap((m) => [m.title, ...m.items]),
+      ...topics,
     ].join(' ');
     return {
       id: c.id,
@@ -40,6 +44,7 @@ export default function StandardProgramsPage() {
       sessions: c.sessions,
       hours: c.hours,
       keywords,
+      topics,
     };
   });
 
