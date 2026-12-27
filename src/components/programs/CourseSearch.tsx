@@ -50,16 +50,10 @@ export function CourseSearch({ courses }: { courses: SearchableCourse[] }) {
   }, [courses, trimmed]);
 
   return (
-    <div className="mt-7 rounded-3xl border border-line/90 bg-paper/70 p-5 shadow-card sm:p-6">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="min-w-0">
-          <p className="text-xs font-bold text-brand">جستجوی سریع دوره‌ها</p>
-          <h3 className="mt-0.5 text-base font-black text-ink sm:text-lg">
-            دورهٔ مورد نظرتان را با کلیدواژه پیدا کنید
-          </h3>
-        </div>
-
-        <div className="relative w-full lg:max-w-md">
+    <div className="mt-5">
+      {/* Compact top-right search bar + quick chips */}
+      <div className="flex flex-col items-start gap-3">
+        <div className="relative w-full max-w-xl">
           <span
             aria-hidden
             className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-mute"
@@ -73,9 +67,9 @@ export function CourseSearch({ courses }: { courses: SearchableCourse[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="مثلاً: مدیریت فروشگاه، ویترین، کافی‌شاپ، KPI، فرنچایز…"
+            placeholder="جستجوی دوره با کلیدواژه (مدیریت فروشگاه، ویترین، کافی‌شاپ، KPI، فرنچایز…)"
             aria-label="جستجوی دوره با کلیدواژه"
-            className="h-11 w-full rounded-2xl border border-line bg-white pl-10 pr-10 text-sm text-ink outline-none transition-all placeholder:text-ink-mute/75 focus:border-brand focus:ring-2 focus:ring-brand/15"
+            className="h-11 w-full rounded-2xl border border-line bg-paper/70 pl-10 pr-10 text-sm text-ink shadow-sm outline-none transition-all placeholder:text-ink-mute/80 focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15"
           />
 
           {query && (
@@ -89,33 +83,33 @@ export function CourseSearch({ courses }: { courses: SearchableCourse[] }) {
             </button>
           )}
         </div>
-      </div>
 
-      {/* Quick Keyword Chips */}
-      <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-semibold text-ink-mute">پیشنهادها:</span>
-        {QUICK_TAGS.map((tag) => {
-          const active = normalizeFa(query) === normalizeFa(tag);
-          return (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setQuery(active ? '' : tag)}
-              className={`rounded-full border px-3 py-1 text-[11px] font-bold transition-colors ${
-                active
-                  ? 'border-brand bg-brand text-white'
-                  : 'border-line bg-white text-ink-soft hover:border-brand/40 hover:text-brand'
-              }`}
-            >
-              {tag}
-            </button>
-          );
-        })}
+        {/* Quick Keyword Chips aligned to the right */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-semibold text-ink-mute">جستجوی سریع:</span>
+          {QUICK_TAGS.map((tag) => {
+            const active = normalizeFa(query) === normalizeFa(tag);
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setQuery(active ? '' : tag)}
+                className={`rounded-full border px-3 py-1 text-[11px] font-bold transition-colors ${
+                  active
+                    ? 'border-brand bg-brand text-white'
+                    : 'border-line bg-white text-ink-soft hover:border-brand/40 hover:text-brand'
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Live Results */}
       {trimmed && (
-        <div className="mt-5 border-t border-line/80 pt-5">
+        <div className="mt-5 rounded-3xl border border-line/90 bg-paper/70 p-5 shadow-card">
           {results.length === 0 ? (
             <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-dashed border-line bg-white p-5 text-center sm:flex-row sm:text-right">
               <div>
