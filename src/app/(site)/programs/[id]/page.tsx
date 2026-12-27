@@ -66,10 +66,8 @@ export default function CourseLandingPage({ params }: Props) {
     { href: '#about', label: 'درباره دوره' },
     { href: '#at-a-glance', label: 'دوره در یک نگاه' },
     ...(details.syllabus.length > 0 ? [{ href: '#syllabus', label: 'سرفصل‌های دوره' }] : []),
-    { href: '#audience', label: 'مخاطبین دوره' },
-    { href: '#goals', label: 'اهداف دوره' },
-    { href: '#certificate', label: 'گواهینامه' },
-    ...(instructor ? [{ href: '#instructor', label: 'مدرس دوره' }] : []),
+    { href: '#audience', label: 'مخاطبین و اهداف' },
+    { href: '#certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
     { href: '#register', label: 'ثبت‌نام و مشاوره' },
   ];
 
@@ -96,23 +94,17 @@ export default function CourseLandingPage({ params }: Props) {
       : {}),
   };
 
-  const glanceRows: { label: string; value: string; href?: string; note?: string }[] = [
+  const glanceCards: { label: string; value: string; href?: string }[] = [
     {
       label: 'مدت دوره',
       value:
         course.hours > 0
-          ? `${fa(course.hours)} ساعت (${fa(course.sessions)} مبحث)`
+          ? `${fa(course.hours)} ساعت · ${fa(course.sessions)} مبحث`
           : `${fa(course.sessions)} مبحث`,
     },
     {
-      label: 'گواهینامه',
-      value: details.certificateTitle,
-      href: '#certificate',
-      note: 'مشاهده جزئیات',
-    },
-    {
-      label: 'شهریه دوره',
-      value: details.price || 'استعلام در جلسه مشاوره',
+      label: 'نحوه اجرا',
+      value: details.format,
     },
     {
       label: 'تاریخ شروع',
@@ -120,12 +112,23 @@ export default function CourseLandingPage({ params }: Props) {
     },
     {
       label: 'زمان برگزاری',
-      value: details.schedule || 'هماهنگی با ثبت‌نام‌کنندگان',
+      value: details.schedule || 'هماهنگی با گروه دوره',
     },
     {
-      label: 'نحوه اجرا',
-      value: details.format,
+      label: 'شهریه دوره',
+      value: details.price || 'استعلام در مشاوره',
     },
+    {
+      label: 'گواهینامه',
+      value: details.certificateTitle,
+      href: '#certificate',
+    },
+  ];
+
+  const journeySteps = [
+    { num: '۰۱', title: 'آموزش کاربردی', sub: 'سرفصل‌های استاندارد ریتیل' },
+    { num: '۰۲', title: 'تمرین و ابزار', sub: 'کار روی موردکاوی واقعی' },
+    { num: '۰۳', title: 'ارزیابی و مدرک', sub: 'گواهینامه معتبر آکادمی' },
   ];
 
   return (
@@ -145,18 +148,18 @@ export default function CourseLandingPage({ params }: Props) {
       {/* ================= HERO / MASTHEAD ================= */}
       <header className="navy-stage relative overflow-hidden text-white">
         <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative pb-8 pt-[calc(var(--nav-h)+1.25rem)] sm:pb-10">
-          <nav aria-label="مسیر" className="eyebrow-light flex flex-wrap items-center gap-2.5 text-xs">
+        <div className="container-x relative pb-7 pt-[calc(var(--nav-h)+1.25rem)] sm:pb-9">
+          <nav aria-label="مسیر" className="eyebrow-light flex flex-wrap items-center gap-2 text-xs">
             <Link href="/" className="text-white/55 transition-colors hover:text-gold-soft">
               خانه
             </Link>
-            <span className="h-px w-6 bg-gold/50" />
+            <span className="text-gold/60">←</span>
             <Link href="/programs/" className="text-white/55 transition-colors hover:text-gold-soft">
               برنامه‌های آموزشی
             </Link>
             {course.model === 'standard' && (
               <>
-                <span className="h-px w-6 bg-gold/50" />
+                <span className="text-gold/60">←</span>
                 <Link href="/programs/standard/" className="text-white/55 transition-colors hover:text-gold-soft">
                   دوره‌های استاندارد
                 </Link>
@@ -164,38 +167,43 @@ export default function CourseLandingPage({ params }: Props) {
             )}
           </nav>
 
-          <div className="mt-4 flex flex-wrap items-center gap-2.5">
-            {details.badge && (
-              <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-bold text-gold-soft">
-                {details.badge}
-              </span>
-            )}
-            {course.audience && (
-              <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85">
-                مخاطب: {course.audience}
-              </span>
-            )}
-          </div>
+          <div className="mt-4 grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                {details.badge && (
+                  <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-bold text-gold-soft">
+                    {details.badge}
+                  </span>
+                )}
+                {course.audience && (
+                  <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85">
+                    مخاطب: {course.audience}
+                  </span>
+                )}
+              </div>
 
-          <h1 className="mt-4 max-w-3xl text-balance text-2xl font-black leading-[1.5] text-white sm:text-3xl lg:text-4xl">
-            {course.title}
-          </h1>
+              <h1 className="mt-3.5 max-w-3xl text-balance text-2xl font-black leading-[1.45] text-white sm:text-3xl lg:text-4xl">
+                {course.title}
+              </h1>
 
-          {heroSummary && (
-            <p className="mt-3 max-w-2xl text-right text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
-              {heroSummary}
-            </p>
-          )}
+              {heroSummary && (
+                <p className="mt-2.5 max-w-2xl text-right text-sm leading-7 text-white/75 sm:text-base">
+                  {heroSummary}
+                </p>
+              )}
+            </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href="#register" className="btn-gold !px-6 !py-2.5 text-xs sm:text-sm">
-              مشاوره و پیش‌ثبت‌نام
-            </a>
-            {details.syllabus.length > 0 && (
-              <a href="#syllabus" className="btn-ghost-light !px-6 !py-2.5 text-xs sm:text-sm">
-                مشاهده سرفصل‌های دوره
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a href="#register" className="btn-gold !px-6 !py-2.5 text-xs sm:text-sm">
+                مشاوره و پیش‌ثبت‌نام
+                <span aria-hidden>←</span>
               </a>
-            )}
+              {details.syllabus.length > 0 && (
+                <a href="#syllabus" className="btn-ghost-light !px-5 !py-2.5 text-xs sm:text-sm">
+                  سرفصل‌های دوره
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -218,255 +226,284 @@ export default function CourseLandingPage({ params }: Props) {
         </div>
       </nav>
 
-      {/* ================= MAIN CONTENT + STICKY AT-A-GLANCE ================= */}
-      <div className="bg-white py-8 sm:py-10">
-        <div className="container-x grid items-start gap-8 lg:grid-cols-[1fr_21rem]">
-          {/* ---------- RIGHT COLUMN: EDITORIAL COURSE SECTIONS ---------- */}
-          <div className="min-w-0 space-y-10">
-            {/* 1. About Course */}
-            <section id="about" className="scroll-mt-36">
-              <Reveal>
-                <p className="eyebrow">معرفی کامل</p>
-                <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
-                <div className="mt-4 space-y-3.5 text-sm leading-8 text-ink-soft sm:text-[15px]">
-                  {aboutParagraphs.map((paragraph, i) => (
-                    <p key={i}>{paragraph}</p>
-                  ))}
-                </div>
-              </Reveal>
-            </section>
+      {/* ================= ROW 1: ABOUT (RIGHT) ⇄ AT-A-GLANCE (LEFT) ================= */}
+      <section id="about" className="scroll-mt-36 bg-white py-8 sm:py-10">
+        <div className="container-x grid items-stretch gap-6 lg:grid-cols-12">
+          {/* Right: About Course + 3-Step Visual Arrow Flow */}
+          <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper/60 p-6 sm:p-7 lg:col-span-7">
+            <div>
+              <p className="eyebrow">معرفی دوره</p>
+              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
+              <div className="mt-4 space-y-3 text-sm leading-8 text-ink-soft sm:text-[15px]">
+                {aboutParagraphs.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
 
-            {/* 2. Syllabus */}
-            {details.syllabus.length > 0 && (
-              <section id="syllabus" className="scroll-mt-36 border-t border-line pt-8">
-                <Reveal>
-                  <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <p className="eyebrow">برنامه آموزشی</p>
-                      <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">سرفصل‌های دوره</h2>
-                    </div>
-                    <span className="rounded-full bg-brand/5 px-3 py-1 text-xs font-bold text-brand">
-                      {fa(details.syllabus.length)} سرفصل اصلی
+            {/* 3-step horizontal flow with arrows */}
+            <div className="mt-6 grid gap-2.5 border-t border-line/80 pt-5 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+              {journeySteps.map((step, idx) => (
+                <div key={step.num} className="contents">
+                  <div className="rounded-xl border border-line bg-white px-3.5 py-3 shadow-card">
+                    <span className="font-mono text-xs font-black text-gold">{step.num}</span>
+                    <div className="mt-0.5 text-xs font-extrabold text-ink">{step.title}</div>
+                    <div className="mt-0.5 text-[11px] text-ink-mute">{step.sub}</div>
+                  </div>
+                  {idx < journeySteps.length - 1 && (
+                    <span
+                      aria-hidden
+                      className="hidden text-center text-base font-black text-gold sm:block"
+                    >
+                      ←
                     </span>
-                  </div>
-                </Reveal>
-
-                <div className="mt-5 space-y-3">
-                  {details.syllabus.map((mod, idx) => (
-                    <Reveal key={`${mod.title}-${idx}`} delay={idx * 0.04}>
-                      <details
-                        open={idx === 0}
-                        className="group overflow-hidden rounded-2xl border border-line bg-paper/70 transition-colors open:border-brand/25 open:bg-white open:shadow-card"
-                      >
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4 font-extrabold text-ink marker:content-none [&::-webkit-details-marker]:hidden">
-                          <span className="flex items-center gap-3 text-sm sm:text-base">
-                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-brand text-[11px] font-black text-white">
-                              {fa(String(idx + 1).padStart(2, '0'))}
-                            </span>
-                            <span>{mod.title}</span>
-                          </span>
-                          <span
-                            aria-hidden
-                            className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line bg-white text-xs text-brand transition-transform duration-300 group-open:rotate-180"
-                          >
-                            ▾
-                          </span>
-                        </summary>
-                        {mod.items.length > 0 && (
-                          <ul className="space-y-2 border-t border-line/80 px-5 py-4">
-                            {mod.items.map((item, j) => (
-                              <li
-                                key={j}
-                                className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft"
-                              >
-                                <span className="mt-1.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-gold/15 text-[10px] font-black text-gold">
-                                  ✓
-                                </span>
-                                <span>{item}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </details>
-                    </Reveal>
-                  ))}
+                  )}
                 </div>
-              </section>
-            )}
-
-            {/* 3. Target Audience */}
-            <section id="audience" className="scroll-mt-36 border-t border-line pt-8">
-              <Reveal>
-                <p className="eyebrow">این دوره برای چه کسانی مناسب است؟</p>
-                <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">مخاطبین دوره</h2>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {details.audiences.map((item, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-3 rounded-2xl border border-line bg-paper p-4 text-sm leading-7 text-ink-soft"
-                    >
-                      <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-brand/20 bg-brand/5 text-[11px] font-black text-brand">
-                        ✓
-                      </span>
-                      <span>{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </section>
-
-            {/* 4. Goals & Outcomes */}
-            <section id="goals" className="scroll-mt-36 border-t border-line pt-8">
-              <Reveal>
-                <p className="eyebrow">دستاوردهای آموزشی</p>
-                <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">اهداف دوره</h2>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {details.goals.map((goal, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-card"
-                    >
-                      <span className="mt-0.5 font-mono text-base font-black leading-none text-gold">
-                        {fa(String(i + 1).padStart(2, '0'))}
-                      </span>
-                      <p className="text-right text-sm leading-7 text-ink-soft">{goal}</p>
-                    </div>
-                  ))}
-                </div>
-              </Reveal>
-            </section>
-
-            {/* 5. Certificate */}
-            <section id="certificate" className="scroll-mt-36 border-t border-line pt-8">
-              <Reveal>
-                <div className="overflow-hidden rounded-2xl border border-gold/40 bg-paper p-6 sm:p-7">
-                  <div className={details.certificateImage ? 'grid items-center gap-6 sm:grid-cols-[1fr_14rem]' : ''}>
-                    <div>
-                      <p className="eyebrow">گواهینامه پایان دوره</p>
-                      <h2 className="mt-2.5 text-xl font-black text-ink">
-                        {details.certificateTitle}
-                      </h2>
-                      <p className="mt-3 text-sm leading-8 text-ink-soft">
-                        {details.certificateText}
-                      </p>
-                    </div>
-                    {details.certificateImage && (
-                      <div className="overflow-hidden rounded-xl border border-line bg-white p-2 shadow-card">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={details.certificateImage}
-                          alt={`نمونه ${details.certificateTitle}`}
-                          className="aspect-[4/3] w-full rounded-lg object-cover"
-                          loading="lazy"
-                        />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </Reveal>
-            </section>
-
-            {/* 6. Instructor */}
-            {instructor && (
-              <section id="instructor" className="scroll-mt-36 border-t border-line pt-8">
-                <Reveal>
-                  <p className="eyebrow">راهبر آموزشی</p>
-                  <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">مدرس دوره</h2>
-                  <div className="mt-5 flex flex-col gap-5 rounded-2xl border border-line bg-paper p-6 sm:flex-row sm:items-start">
-                    {instructor.photo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={instructor.photo}
-                        alt={instructor.name}
-                        className="h-24 w-24 shrink-0 rounded-2xl border border-gold/40 object-cover object-top shadow-card"
-                      />
-                    ) : (
-                      <span className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl border border-gold/40 bg-brand text-2xl font-black text-white">
-                        {instructor.name.trim().charAt(0)}
-                      </span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <h3 className="text-lg font-extrabold text-ink">{instructor.name}</h3>
-                      {instructor.role && (
-                        <p className="mt-0.5 text-right text-xs font-bold text-brand sm:text-sm">{instructor.role}</p>
-                      )}
-                      {instructor.bio && (
-                        <p className="mt-3 line-clamp-4 whitespace-pre-line text-sm leading-7 text-ink-soft">
-                          {instructor.bio}
-                        </p>
-                      )}
-                      <Link
-                        href={`/team/${encodeURIComponent(instructor.slug)}/`}
-                        className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline sm:text-sm"
-                      >
-                        مشاهده کامل رزومه ←
-                      </Link>
-                    </div>
-                  </div>
-                </Reveal>
-              </section>
-            )}
+              ))}
+            </div>
           </div>
 
-          {/* ---------- LEFT COLUMN: STICKY "دوره در یک نگاه" CARD ---------- */}
-          <aside id="at-a-glance" className="order-first scroll-mt-36 lg:order-none lg:sticky lg:top-[calc(var(--nav-h)+3.75rem)]">
-            <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
-              <div className="navy-stage relative px-5 py-4 text-white">
-                <div className="navy-grid absolute inset-0" aria-hidden />
-                <div className="relative flex items-center justify-between gap-2">
-                  <h2 className="text-base font-extrabold text-white">دوره در یک نگاه</h2>
-                  <span className="rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-soft">
-                    Retail PRO
+          {/* Left: At-a-Glance Structured Box Grid */}
+          <aside
+            id="at-a-glance"
+            className="order-first flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-lift scroll-mt-36 lg:order-none lg:col-span-5"
+          >
+            <div className="navy-stage relative px-5 py-4 text-white">
+              <div className="navy-grid absolute inset-0" aria-hidden />
+              <div className="relative flex items-center justify-between gap-2">
+                <h2 className="text-base font-extrabold text-white">دوره در یک نگاه</h2>
+                <span className="rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-soft">
+                  Retail PRO
+                </span>
+              </div>
+            </div>
+
+            <div className="grid flex-1 grid-cols-2 gap-2.5 p-4 sm:p-5">
+              {glanceCards.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col justify-between rounded-xl border border-line bg-paper/70 p-3"
+                >
+                  <span className="text-[11px] font-semibold text-ink-mute">{item.label}</span>
+                  <span className="mt-1 text-xs font-extrabold leading-5 text-ink">
+                    {item.href ? (
+                      <a href={item.href} className="text-brand hover:underline">
+                        {item.value}
+                      </a>
+                    ) : (
+                      item.value
+                    )}
                   </span>
                 </div>
-              </div>
+              ))}
+            </div>
 
-              <dl className="divide-y divide-line/80 px-5 py-2 text-sm">
-                {glanceRows.map((row) => (
-                  <div key={row.label} className="flex items-start justify-between gap-3 py-3">
-                    <dt className="shrink-0 text-xs font-semibold text-ink-mute">{row.label}</dt>
-                    <dd className="text-left text-xs font-extrabold text-ink">
-                      <span>{row.value}</span>
-                      {row.href && row.note && (
-                        <a
-                          href={row.href}
-                          className="mt-0.5 block text-[11px] font-semibold text-brand hover:underline"
-                        >
-                          ({row.note})
-                        </a>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              <div className="space-y-3 border-t border-line bg-paper/80 p-5">
-                {(site.phone || site.phone2) && (
-                  <div className="rounded-xl border border-line bg-white px-3.5 py-2.5 text-center">
-                    <p className="text-[11px] font-semibold text-ink-mute">مشاوره تلفنی مستقیم</p>
-                    <div className="mt-1 text-sm font-black text-brand">
-                      <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
-                    </div>
-                  </div>
-                )}
-
-                <a href="#register" className="btn-gold w-full !py-2.5 text-xs">
-                  مشاوره و پیش‌ثبت‌نام
+            <div className="space-y-2.5 border-t border-line bg-paper/80 px-4 py-4 sm:px-5">
+              {(site.phone || site.phone2) && (
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-xs">
+                  <span className="font-semibold text-ink-mute">مشاوره تلفنی:</span>
+                  <span className="font-black text-brand">
+                    <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
+                  </span>
+                </div>
+              )}
+              <div className="grid grid-cols-2 gap-2">
+                <a href="#register" className="btn-gold !px-3 !py-2.5 text-center text-xs">
+                  پیش‌ثبت‌نام
                 </a>
                 <Link
                   href={`/register/?course=${encodeURIComponent(course.id)}`}
-                  className="btn-secondary w-full !py-2.5 text-xs"
+                  className="btn-secondary !px-3 !py-2.5 text-center text-xs"
                 >
-                  ثبت‌نام مستقیم در دوره
+                  ثبت‌نام مستقیم
                 </Link>
               </div>
             </div>
           </aside>
         </div>
-      </div>
+      </section>
 
-      {/* ================= PRE-REGISTRATION & CONSULTATION FORM ================= */}
-      <section id="register" className="navy-stage relative scroll-mt-24 overflow-hidden py-11 text-white sm:py-14">
+      {/* ================= ROW 2: SYLLABUS IN 2-COLUMN SIDE-BY-SIDE CARDS ================= */}
+      {details.syllabus.length > 0 && (
+        <section id="syllabus" className="scroll-mt-36 border-y border-line bg-paper-soft py-8 sm:py-10">
+          <div className="container-x">
+            <Reveal>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="eyebrow">نقشه آموزشی</p>
+                  <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">سرفصل‌های دوره</h2>
+                </div>
+                <span className="rounded-full border border-brand/15 bg-white px-3.5 py-1 text-xs font-bold text-brand shadow-card">
+                  {fa(details.syllabus.length)} فصل اصلی · {fa(course.sessions)} مبحث
+                </span>
+              </div>
+            </Reveal>
+
+            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-2">
+              {details.syllabus.map((mod, idx) => (
+                <Reveal key={`${mod.title}-${idx}`} delay={idx * 0.04} className="h-full">
+                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:border-brand/30 hover:shadow-lift">
+                    <div className="flex items-center gap-3 border-b border-line/80 bg-paper/60 px-5 py-3.5">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand text-xs font-black text-white">
+                        {fa(String(idx + 1).padStart(2, '0'))}
+                      </span>
+                      <h3 className="text-sm font-extrabold leading-6 text-ink sm:text-base">
+                        {mod.title}
+                      </h3>
+                    </div>
+                    {mod.items.length > 0 && (
+                      <ul className="flex-1 space-y-2.5 p-5">
+                        {mod.items.map((item, j) => (
+                          <li
+                            key={j}
+                            className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft"
+                          >
+                            <span className="mt-1 shrink-0 text-xs font-black text-gold">←</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ================= ROW 3: AUDIENCE (RIGHT) ⇄ GOALS (LEFT) SIDE-BY-SIDE ================= */}
+      <section id="audience" className="scroll-mt-36 bg-white py-8 sm:py-10">
+        <div className="container-x grid items-stretch gap-6 lg:grid-cols-2">
+          {/* Right Box: Target Audience */}
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-paper/70 p-6 sm:p-7">
+              <p className="eyebrow">مناسب برای چه کسانی؟</p>
+              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">مخاطبین دوره</h2>
+              <ul className="mt-5 flex-1 space-y-3">
+                {details.audiences.map((item, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm leading-7 text-ink-soft shadow-card"
+                  >
+                    <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/10 text-[11px] font-black text-brand">
+                      ←
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+
+          {/* Left Box: Learning Goals & Outcomes */}
+          <Reveal delay={0.08} className="h-full">
+            <div id="goals" className="flex h-full scroll-mt-36 flex-col rounded-2xl border border-brand/20 bg-white p-6 shadow-card sm:p-7">
+              <p className="eyebrow">دستاوردهای شما در پایان دوره</p>
+              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">اهداف دوره</h2>
+              <ul className="mt-5 flex-1 space-y-3">
+                {details.goals.map((goal, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 rounded-xl border border-gold/25 bg-gold/[0.05] px-4 py-3 text-sm leading-7 text-ink-soft"
+                  >
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold/20 font-mono text-xs font-black text-ink">
+                      {fa(String(i + 1).padStart(2, '0'))}
+                    </span>
+                    <span>{goal}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ================= ROW 4: CERTIFICATE (RIGHT) ⇄ INSTRUCTOR (LEFT) ================= */}
+      <section id="certificate" className="scroll-mt-36 border-t border-line bg-paper-soft py-8 sm:py-10">
+        <div className={`container-x grid items-stretch gap-6 ${instructor ? 'lg:grid-cols-2' : ''}`}>
+          {/* Certificate Box */}
+          <Reveal className="h-full">
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-white p-6 shadow-card sm:p-7">
+              <div className={details.certificateImage ? 'grid items-center gap-5 sm:grid-cols-[1fr_11rem]' : ''}>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold/15 text-sm font-black text-gold">
+                      ✓
+                    </span>
+                    <p className="eyebrow">گواهینامه پایان دوره</p>
+                  </div>
+                  <h2 className="mt-3 text-lg font-black text-ink sm:text-xl">
+                    {details.certificateTitle}
+                  </h2>
+                  <p className="mt-2.5 text-sm leading-7 text-ink-soft">
+                    {details.certificateText}
+                  </p>
+                </div>
+                {details.certificateImage && (
+                  <div className="overflow-hidden rounded-xl border border-line bg-paper p-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={details.certificateImage}
+                      alt={`نمونه ${details.certificateTitle}`}
+                      className="aspect-[4/3] w-full rounded-lg object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Instructor Box (when linked) */}
+          {instructor && (
+            <Reveal delay={0.08} className="h-full">
+              <div
+                id="instructor"
+                className="flex h-full scroll-mt-36 flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7"
+              >
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  {instructor.photo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={instructor.photo}
+                      alt={instructor.name}
+                      className="h-20 w-20 shrink-0 rounded-2xl border border-gold/40 object-cover object-top shadow-card"
+                    />
+                  ) : (
+                    <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-gold/40 bg-brand text-xl font-black text-white">
+                      {instructor.name.trim().charAt(0)}
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="eyebrow">مدرس دوره</p>
+                    <h2 className="mt-1.5 text-lg font-extrabold text-ink">{instructor.name}</h2>
+                    {instructor.role && (
+                      <p className="mt-0.5 text-right text-xs font-bold text-brand sm:text-sm">
+                        {instructor.role}
+                      </p>
+                    )}
+                    {instructor.bio && (
+                      <p className="mt-2.5 line-clamp-3 whitespace-pre-line text-sm leading-7 text-ink-soft">
+                        {instructor.bio}
+                      </p>
+                    )}
+                    <Link
+                      href={`/team/${encodeURIComponent(instructor.slug)}/`}
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline"
+                    >
+                      مشاهده کامل رزومه ←
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          )}
+        </div>
+      </section>
+
+      {/* ================= ROW 5: PRE-REGISTRATION & CONSULTATION FORM ================= */}
+      <section id="register" className="navy-stage relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-12">
         <div className="navy-grid absolute inset-0" aria-hidden />
         <div className="container-x relative grid items-center gap-8 lg:grid-cols-2">
           <Reveal>
@@ -505,9 +542,9 @@ export default function CourseLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ================= OTHER STANDARD COURSES ================= */}
+      {/* ================= ROW 6: OTHER STANDARD COURSES ================= */}
       {others.length > 0 && (
-        <section className="section border-t border-line bg-paper-soft">
+        <section className="section border-t border-line bg-white">
           <div className="container-x">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -517,11 +554,11 @@ export default function CourseLandingPage({ params }: Props) {
                 </h2>
               </div>
               <Link href="/programs/standard/" className="btn-secondary !py-2 text-xs">
-                همه دوره‌های استاندارد
+                همه دوره‌های استاندارد ←
               </Link>
             </div>
 
-            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-3">
+            <div className="mt-5 grid auto-rows-fr gap-4 md:grid-cols-3">
               {others.map((other) => (
                 <Link
                   key={other.id}
