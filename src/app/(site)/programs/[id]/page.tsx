@@ -7,6 +7,7 @@ import { LeadForm } from '@/components/LeadForm';
 import { PhoneLinks } from '@/components/PhoneLinks';
 import { JsonLd } from '@/components/JsonLd';
 import { CourseSyllabusAccordion } from '@/components/programs/CourseAccordion';
+import { CourseSectionNav } from '@/components/programs/CourseSectionNav';
 import { resolveCourseDetails } from '@/content/course-details';
 import { breadcrumbSchema } from '@/lib/seo';
 import { siteUrl } from '@/lib/site-url';
@@ -66,13 +67,12 @@ export default function CourseLandingPage({ params }: Props) {
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const navLinks = [
-    { href: '#about', label: 'درباره دوره' },
-    { href: '#at-a-glance', label: 'دوره در یک نگاه' },
-    ...(details.syllabus.length > 0 ? [{ href: '#syllabus', label: 'سرفصل‌ها' }] : []),
-    { href: '#audience', label: 'مخاطبین و اهداف' },
-    { href: '#certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
-    { href: '#register', label: 'ثبت‌نام و مشاوره' },
+  const navItems = [
+    { id: 'about', label: 'درباره دوره' },
+    { id: 'at-a-glance', label: 'دوره در یک نگاه' },
+    ...(details.syllabus.length > 0 ? [{ id: 'syllabus', label: 'سرفصل‌ها' }] : []),
+    { id: 'audience', label: 'مخاطبین و اهداف' },
+    { id: 'certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
   ];
 
   const courseSchema = {
@@ -183,20 +183,8 @@ export default function CourseLandingPage({ params }: Props) {
         </header>
       </div>
 
-      {/* ================= STICKY QUICK NAVIGATION ================= */}
-      <div className="sticky top-[var(--nav-h)] z-20 mt-4 border-y border-line/80 bg-paper/90 backdrop-blur-md">
-        <div className="container-x flex items-center gap-1 overflow-x-auto py-2 text-xs font-bold [scrollbar-width:none] sm:gap-1.5 [&::-webkit-scrollbar]:hidden">
-          {navLinks.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="shrink-0 rounded-full px-3.5 py-1.5 text-ink-soft transition-colors hover:bg-white hover:text-brand hover:shadow-sm"
-            >
-              {item.label}
-            </a>
-          ))}
-        </div>
-      </div>
+      {/* ================= FLOATING STICKY QUICK NAVIGATION ================= */}
+      <CourseSectionNav items={navItems} />
 
       {/* ================= ROW 1: ABOUT CARD (RIGHT) ⇄ AT-A-GLANCE CARD (LEFT) ================= */}
       <section id="about" className="scroll-mt-36 py-7 sm:py-8">
