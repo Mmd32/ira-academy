@@ -71,7 +71,7 @@ export default function CourseLandingPage({ params }: Props) {
     { id: 'about', label: 'درباره دوره' },
     { id: 'at-a-glance', label: 'دوره در یک نگاه' },
     ...(details.syllabus.length > 0 ? [{ id: 'syllabus', label: 'سرفصل‌ها' }] : []),
-    { id: 'audience', label: 'مخاطبین و اهداف' },
+    { id: 'audience', label: 'اهداف و مخاطبین' },
     { id: 'certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
   ];
 
@@ -355,10 +355,52 @@ export default function CourseLandingPage({ params }: Props) {
         </section>
       )}
 
-      {/* ================= ROW 3: COLLAPSIBLE SIDE-BY-SIDE AUDIENCE ⇄ GOALS ================= */}
+      {/* ================= ROW 3: COLLAPSIBLE SIDE-BY-SIDE GOALS (RIGHT) ⇄ AUDIENCE (LEFT) ================= */}
       <section id="audience" className="scroll-mt-36 py-4 sm:py-6">
         <div className="container-x grid items-start gap-5 lg:grid-cols-2">
-          {/* Right Collapsible Card: Target Audience */}
+          {/* Right Collapsible Card: Goals & Outcomes */}
+          <details
+            id="goals"
+            open
+            className="group scroll-mt-36 overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+              <div className="flex items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
+                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <div>
+                  <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
+                  <h2 className="text-base font-black text-ink sm:text-lg">اهداف دوره</h2>
+                </div>
+              </div>
+              <span
+                aria-hidden
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-line bg-white text-ink-mute transition-all duration-200 group-open:rotate-180 group-open:border-gold/40 group-open:bg-gold/15 group-open:text-gold"
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </summary>
+            <ul className="divide-y divide-line/60 px-6 py-2">
+              {details.goals.map((goal, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
+                >
+                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold/15 font-mono text-[11px] font-black text-ink">
+                    {fa(String(i + 1).padStart(2, '0'))}
+                  </span>
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+
+          {/* Left Collapsible Card: Target Audience */}
           <details
             open
             className="group overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
@@ -396,48 +438,6 @@ export default function CourseLandingPage({ params }: Props) {
                     </svg>
                   </span>
                   <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </details>
-
-          {/* Left Collapsible Card: Goals & Outcomes */}
-          <details
-            id="goals"
-            open
-            className="group scroll-mt-36 overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
-          >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
-              <div className="flex items-center gap-3.5">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold/15 text-gold">
-                  <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.9" aria-hidden>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </span>
-                <div>
-                  <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
-                  <h2 className="text-base font-black text-ink sm:text-lg">اهداف دوره</h2>
-                </div>
-              </div>
-              <span
-                aria-hidden
-                className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-line bg-white text-ink-mute transition-all duration-200 group-open:rotate-180 group-open:border-gold/40 group-open:bg-gold/15 group-open:text-gold"
-              >
-                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </summary>
-            <ul className="divide-y divide-line/60 px-6 py-2">
-              {details.goals.map((goal, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
-                >
-                  <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold/15 font-mono text-[11px] font-black text-ink">
-                    {fa(String(i + 1).padStart(2, '0'))}
-                  </span>
-                  <span>{goal}</span>
                 </li>
               ))}
             </ul>
