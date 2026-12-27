@@ -101,12 +101,11 @@ export default function ProgramsPage() {
 
       <section id="courses" className="section !pt-6 sm:!pt-8 bg-white">
         <div className="container-x">
-          <Reveal>
-            <p className="eyebrow">{ui('programs.courses.eyebrow')}</p>
-            <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl">{ui('programs.courses.title')}</h2>
-          </Reveal>
-
-          <CourseSearch courses={searchableCourses} />
+          <CourseSearch
+            courses={searchableCourses}
+            eyebrow={ui('programs.courses.eyebrow')}
+            title={ui('programs.courses.title')}
+          />
 
           {SHOW_FLIP_CARDS && <CourseFlipCards />}
 
