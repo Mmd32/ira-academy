@@ -6,6 +6,7 @@ import { Reveal } from '@/components/Reveal';
 import { LeadForm } from '@/components/LeadForm';
 import { PhoneLinks } from '@/components/PhoneLinks';
 import { JsonLd } from '@/components/JsonLd';
+import { CourseSyllabusAccordion } from '@/components/programs/CourseAccordion';
 import { resolveCourseDetails } from '@/content/course-details';
 import { breadcrumbSchema } from '@/lib/seo';
 import { siteUrl } from '@/lib/site-url';
@@ -56,16 +57,10 @@ export default function CourseLandingPage({ params }: Props) {
     .map((p) => p.trim())
     .filter(Boolean);
 
-  const heroSummary = course.blurb
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .join(' ');
-
   const navLinks = [
     { href: '#about', label: 'درباره دوره' },
-    { href: '#at-a-glance', label: 'دوره در یک نگاه' },
-    ...(details.syllabus.length > 0 ? [{ href: '#syllabus', label: 'سرفصل‌های دوره' }] : []),
+    { href: '#at-a-glance', label: 'مشخصات دوره' },
+    ...(details.syllabus.length > 0 ? [{ href: '#syllabus', label: 'سرفصل‌ها' }] : []),
     { href: '#audience', label: 'مخاطبین و اهداف' },
     { href: '#certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
     { href: '#register', label: 'ثبت‌نام و مشاوره' },
@@ -94,41 +89,25 @@ export default function CourseLandingPage({ params }: Props) {
       : {}),
   };
 
-  const glanceCards: { label: string; value: string; href?: string }[] = [
+  const glanceRows: { label: string; value: string; href?: string }[] = [
     {
       label: 'مدت دوره',
       value:
         course.hours > 0
-          ? `${fa(course.hours)} ساعت · ${fa(course.sessions)} مبحث`
+          ? `${fa(course.hours)} ساعت (${fa(course.sessions)} مبحث)`
           : `${fa(course.sessions)} مبحث`,
     },
-    {
-      label: 'نحوه اجرا',
-      value: details.format,
-    },
-    {
-      label: 'تاریخ شروع',
-      value: details.startDate || 'در حال تکمیل ظرفیت',
-    },
-    {
-      label: 'زمان برگزاری',
-      value: details.schedule || 'هماهنگی با گروه دوره',
-    },
-    {
-      label: 'شهریه دوره',
-      value: details.price || 'استعلام در مشاوره',
-    },
-    {
-      label: 'گواهینامه',
-      value: details.certificateTitle,
-      href: '#certificate',
-    },
+    { label: 'نحوه اجرا', value: details.format },
+    { label: 'تاریخ شروع', value: details.startDate || 'در حال تکمیل ظرفیت' },
+    { label: 'زمان برگزاری', value: details.schedule || 'هماهنگی با گروه دوره' },
+    { label: 'شهریه دوره', value: details.price || 'استعلام در مشاوره' },
+    { label: 'گواهینامه', value: details.certificateTitle, href: '#certificate' },
   ];
 
   const journeySteps = [
-    { num: '۰۱', title: 'آموزش کاربردی', sub: 'سرفصل‌های استاندارد ریتیل' },
-    { num: '۰۲', title: 'تمرین و ابزار', sub: 'کار روی موردکاوی واقعی' },
-    { num: '۰۳', title: 'ارزیابی و مدرک', sub: 'گواهینامه معتبر آکادمی' },
+    { num: '۰۱', title: 'آموزش استاندارد' },
+    { num: '۰۲', title: 'تمرین و ابزار عملی' },
+    { num: '۰۳', title: 'ارزیابی و گواهینامه' },
   ];
 
   return (
@@ -145,65 +124,44 @@ export default function CourseLandingPage({ params }: Props) {
         ])}
       />
 
-      {/* ================= HERO / MASTHEAD ================= */}
+      {/* ================= COMPACT EXECUTIVE HERO ================= */}
       <header className="navy-stage relative overflow-hidden text-white">
         <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative pb-7 pt-[calc(var(--nav-h)+1.25rem)] sm:pb-9">
-          <nav aria-label="مسیر" className="eyebrow-light flex flex-wrap items-center gap-2 text-xs">
-            <Link href="/" className="text-white/55 transition-colors hover:text-gold-soft">
+        <div className="container-x relative pb-6 pt-[calc(var(--nav-h)+1rem)] sm:pb-7">
+          <nav aria-label="مسیر" className="flex flex-wrap items-center gap-2 text-xs text-white/55">
+            <Link href="/" className="transition-colors hover:text-gold-soft">
               خانه
             </Link>
             <span className="text-gold/60">←</span>
-            <Link href="/programs/" className="text-white/55 transition-colors hover:text-gold-soft">
-              برنامه‌های آموزشی
+            <Link href="/programs/standard/" className="transition-colors hover:text-gold-soft">
+              دوره‌های استاندارد
             </Link>
-            {course.model === 'standard' && (
-              <>
-                <span className="text-gold/60">←</span>
-                <Link href="/programs/standard/" className="text-white/55 transition-colors hover:text-gold-soft">
-                  دوره‌های استاندارد
-                </Link>
-              </>
-            )}
           </nav>
 
-          <div className="mt-4 grid items-end gap-6 lg:grid-cols-[1fr_auto]">
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                {details.badge && (
-                  <span className="rounded-full border border-gold/40 bg-gold/15 px-3 py-1 text-[11px] font-bold text-gold-soft">
-                    {details.badge}
-                  </span>
-                )}
-                {course.audience && (
-                  <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold text-white/85">
-                    مخاطب: {course.audience}
-                  </span>
-                )}
-              </div>
-
-              <h1 className="mt-3.5 max-w-3xl text-balance text-2xl font-black leading-[1.45] text-white sm:text-3xl lg:text-4xl">
+          <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div className="min-w-0">
+              <h1 className="text-balance text-xl font-black leading-[1.45] text-white sm:text-2xl lg:text-3xl">
                 {course.title}
               </h1>
-
-              {heroSummary && (
-                <p className="mt-2.5 max-w-2xl text-right text-sm leading-7 text-white/75 sm:text-base">
-                  {heroSummary}
-                </p>
-              )}
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">
+                <span>{fa(course.hours)} ساعت · {fa(course.sessions)} مبحث</span>
+                <span className="text-gold/60">•</span>
+                <span>{details.format}</span>
+                {course.audience && (
+                  <>
+                    <span className="text-gold/60">•</span>
+                    <span>{course.audience}</span>
+                  </>
+                )}
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a href="#register" className="btn-gold !px-6 !py-2.5 text-xs sm:text-sm">
-                مشاوره و پیش‌ثبت‌نام
-                <span aria-hidden>←</span>
-              </a>
-              {details.syllabus.length > 0 && (
-                <a href="#syllabus" className="btn-ghost-light !px-5 !py-2.5 text-xs sm:text-sm">
-                  سرفصل‌های دوره
-                </a>
-              )}
-            </div>
+            <a
+              href="#register"
+              className="btn-gold w-fit shrink-0 !px-6 !py-2.5 text-xs sm:text-sm"
+            >
+              مشاوره و ثبت‌نام ←
+            </a>
           </div>
         </div>
       </header>
@@ -213,12 +171,12 @@ export default function CourseLandingPage({ params }: Props) {
         aria-label="بخش‌های صفحه دوره"
         className="sticky top-[var(--nav-h)] z-20 border-b border-line bg-white/95 backdrop-blur-md"
       >
-        <div className="container-x flex items-center gap-1 overflow-x-auto py-2.5 text-xs font-bold [scrollbar-width:none] sm:gap-2 sm:text-[13px] [&::-webkit-scrollbar]:hidden">
+        <div className="container-x flex items-center gap-1 overflow-x-auto py-2 text-xs font-bold [scrollbar-width:none] sm:gap-2 [&::-webkit-scrollbar]:hidden">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="shrink-0 rounded-full px-3.5 py-1.5 text-ink-soft transition-colors hover:bg-brand/5 hover:text-brand"
+              className="shrink-0 rounded-full px-3 py-1.5 text-ink-soft transition-colors hover:bg-brand/5 hover:text-brand"
             >
               {item.label}
             </a>
@@ -228,92 +186,79 @@ export default function CourseLandingPage({ params }: Props) {
 
       {/* ================= ROW 1: ABOUT (RIGHT) ⇄ AT-A-GLANCE (LEFT) ================= */}
       <section id="about" className="scroll-mt-36 bg-white py-8 sm:py-10">
-        <div className="container-x grid items-stretch gap-6 lg:grid-cols-12">
-          {/* Right: About Course + 3-Step Visual Arrow Flow */}
-          <div className="flex flex-col justify-between rounded-2xl border border-line bg-paper/60 p-6 sm:p-7 lg:col-span-7">
-            <div>
-              <p className="eyebrow">معرفی دوره</p>
-              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
-              <div className="mt-4 space-y-3 text-sm leading-8 text-ink-soft sm:text-[15px]">
-                {aboutParagraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
-                ))}
-              </div>
+        <div className="container-x grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
+          {/* Right: Clean editorial About text + subtle 3-step arrow bar */}
+          <div className="min-w-0">
+            <p className="eyebrow">معرفی دوره</p>
+            <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
+
+            <div className="mt-4 space-y-3.5 text-sm leading-8 text-ink-soft sm:text-[15px]">
+              {aboutParagraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
             </div>
 
-            {/* 3-step horizontal flow with arrows */}
-            <div className="mt-6 grid gap-2.5 border-t border-line/80 pt-5 sm:grid-cols-[1fr_auto_1fr_auto_1fr] sm:items-center">
+            {/* Clean minimal 3-step progression with arrows */}
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-xs font-bold text-ink sm:gap-3">
               {journeySteps.map((step, idx) => (
-                <div key={step.num} className="contents">
-                  <div className="rounded-xl border border-line bg-white px-3.5 py-3 shadow-card">
-                    <span className="font-mono text-xs font-black text-gold">{step.num}</span>
-                    <div className="mt-0.5 text-xs font-extrabold text-ink">{step.title}</div>
-                    <div className="mt-0.5 text-[11px] text-ink-mute">{step.sub}</div>
-                  </div>
+                <div key={step.num} className="flex items-center gap-2 sm:gap-3">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5">
+                    <span className="font-mono text-[11px] font-black text-gold">{step.num}</span>
+                    <span>{step.title}</span>
+                  </span>
                   {idx < journeySteps.length - 1 && (
-                    <span
-                      aria-hidden
-                      className="hidden text-center text-base font-black text-gold sm:block"
-                    >
-                      ←
-                    </span>
+                    <span aria-hidden className="text-gold">←</span>
                   )}
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Left: At-a-Glance Structured Box Grid */}
+          {/* Left: Clean hairline At-a-Glance Card */}
           <aside
             id="at-a-glance"
-            className="order-first flex flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-lift scroll-mt-36 lg:order-none lg:col-span-5"
+            className="order-first scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white shadow-card lg:order-none"
           >
-            <div className="navy-stage relative px-5 py-4 text-white">
-              <div className="navy-grid absolute inset-0" aria-hidden />
-              <div className="relative flex items-center justify-between gap-2">
-                <h2 className="text-base font-extrabold text-white">دوره در یک نگاه</h2>
-                <span className="rounded-full bg-gold/20 px-2.5 py-0.5 text-[10px] font-bold text-gold-soft">
-                  Retail PRO
-                </span>
-              </div>
+            <div className="flex items-center justify-between border-b border-line bg-paper px-5 py-3.5">
+              <h2 className="text-sm font-black text-ink">دوره در یک نگاه</h2>
+              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand">
+                Retail PRO
+              </span>
             </div>
 
-            <div className="grid flex-1 grid-cols-2 gap-2.5 p-4 sm:p-5">
-              {glanceCards.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-col justify-between rounded-xl border border-line bg-paper/70 p-3"
-                >
-                  <span className="text-[11px] font-semibold text-ink-mute">{item.label}</span>
-                  <span className="mt-1 text-xs font-extrabold leading-5 text-ink">
-                    {item.href ? (
-                      <a href={item.href} className="text-brand hover:underline">
-                        {item.value}
+            <dl className="divide-y divide-line/70 px-5 text-xs">
+              {glanceRows.map((row) => (
+                <div key={row.label} className="flex items-center justify-between gap-4 py-3">
+                  <dt className="shrink-0 font-semibold text-ink-mute">{row.label}</dt>
+                  <dd className="text-left font-bold text-ink">
+                    {row.href ? (
+                      <a href={row.href} className="text-brand hover:underline">
+                        {row.value}
                       </a>
                     ) : (
-                      item.value
+                      row.value
                     )}
-                  </span>
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            <div className="space-y-2.5 border-t border-line bg-paper/80 px-4 py-4 sm:px-5">
+            <div className="space-y-2.5 border-t border-line bg-paper/70 px-5 py-4">
               {(site.phone || site.phone2) && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-white px-3.5 py-2 text-xs">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-ink-mute">مشاوره تلفنی:</span>
                   <span className="font-black text-brand">
                     <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
                   </span>
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-2">
-                <a href="#register" className="btn-gold !px-3 !py-2.5 text-center text-xs">
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <a href="#register" className="btn-gold !px-3 !py-2 text-center text-xs">
                   پیش‌ثبت‌نام
                 </a>
                 <Link
                   href={`/register/?course=${encodeURIComponent(course.id)}`}
-                  className="btn-secondary !px-3 !py-2.5 text-center text-xs"
+                  className="btn-secondary !px-3 !py-2 text-center text-xs"
                 >
                   ثبت‌نام مستقیم
                 </Link>
@@ -323,181 +268,155 @@ export default function CourseLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ================= ROW 2: SYLLABUS IN 2-COLUMN SIDE-BY-SIDE CARDS ================= */}
+      {/* ================= ROW 2: EXPANDABLE / COLLAPSIBLE SYLLABUS CARDS ================= */}
       {details.syllabus.length > 0 && (
         <section id="syllabus" className="scroll-mt-36 border-y border-line bg-paper-soft py-8 sm:py-10">
           <div className="container-x">
-            <Reveal>
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="eyebrow">نقشه آموزشی</p>
-                  <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">سرفصل‌های دوره</h2>
-                </div>
-                <span className="rounded-full border border-brand/15 bg-white px-3.5 py-1 text-xs font-bold text-brand shadow-card">
-                  {fa(details.syllabus.length)} فصل اصلی · {fa(course.sessions)} مبحث
-                </span>
-              </div>
-            </Reveal>
-
-            <div className="mt-6 grid auto-rows-fr gap-4 md:grid-cols-2">
-              {details.syllabus.map((mod, idx) => (
-                <Reveal key={`${mod.title}-${idx}`} delay={idx * 0.04} className="h-full">
-                  <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-card transition-all duration-300 hover:border-brand/30 hover:shadow-lift">
-                    <div className="flex items-center gap-3 border-b border-line/80 bg-paper/60 px-5 py-3.5">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand text-xs font-black text-white">
-                        {fa(String(idx + 1).padStart(2, '0'))}
-                      </span>
-                      <h3 className="text-sm font-extrabold leading-6 text-ink sm:text-base">
-                        {mod.title}
-                      </h3>
-                    </div>
-                    {mod.items.length > 0 && (
-                      <ul className="flex-1 space-y-2.5 p-5">
-                        {mod.items.map((item, j) => (
-                          <li
-                            key={j}
-                            className="flex items-start gap-2.5 text-sm leading-7 text-ink-soft"
-                          >
-                            <span className="mt-1 shrink-0 text-xs font-black text-gold">←</span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <CourseSyllabusAccordion modules={details.syllabus} sessionsCount={course.sessions} />
           </div>
         </section>
       )}
 
-      {/* ================= ROW 3: AUDIENCE (RIGHT) ⇄ GOALS (LEFT) SIDE-BY-SIDE ================= */}
+      {/* ================= ROW 3: COLLAPSIBLE SIDE-BY-SIDE AUDIENCE ⇄ GOALS ================= */}
       <section id="audience" className="scroll-mt-36 bg-white py-8 sm:py-10">
-        <div className="container-x grid items-stretch gap-6 lg:grid-cols-2">
-          {/* Right Box: Target Audience */}
-          <Reveal className="h-full">
-            <div className="flex h-full flex-col rounded-2xl border border-line bg-paper/70 p-6 sm:p-7">
-              <p className="eyebrow">مناسب برای چه کسانی؟</p>
-              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">مخاطبین دوره</h2>
-              <ul className="mt-5 flex-1 space-y-3">
-                {details.audiences.map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-3 rounded-xl border border-line bg-white px-4 py-3 text-sm leading-7 text-ink-soft shadow-card"
-                  >
-                    <span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand/10 text-[11px] font-black text-brand">
-                      ←
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+        <div className="container-x grid items-start gap-5 lg:grid-cols-2">
+          {/* Right Collapsible Card: Target Audience */}
+          <details
+            open
+            className="group overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+              <div>
+                <p className="text-[11px] font-bold text-brand">مناسب برای چه کسانی؟</p>
+                <h2 className="mt-0.5 text-lg font-black text-ink">مخاطبین دوره</h2>
+              </div>
+              <span
+                aria-hidden
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-xs text-ink-mute transition-transform duration-200 group-open:rotate-180 group-open:border-brand/30 group-open:bg-brand/5 group-open:text-brand"
+              >
+                ▾
+              </span>
+            </summary>
+            <ul className="divide-y divide-line/60 px-6 py-2">
+              {details.audiences.map((item, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
+                >
+                  <span className="mt-1 shrink-0 text-xs font-black text-brand">←</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
 
-          {/* Left Box: Learning Goals & Outcomes */}
-          <Reveal delay={0.08} className="h-full">
-            <div id="goals" className="flex h-full scroll-mt-36 flex-col rounded-2xl border border-brand/20 bg-white p-6 shadow-card sm:p-7">
-              <p className="eyebrow">دستاوردهای شما در پایان دوره</p>
-              <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">اهداف دوره</h2>
-              <ul className="mt-5 flex-1 space-y-3">
-                {details.goals.map((goal, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-3 rounded-xl border border-gold/25 bg-gold/[0.05] px-4 py-3 text-sm leading-7 text-ink-soft"
-                  >
-                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-gold/20 font-mono text-xs font-black text-ink">
-                      {fa(String(i + 1).padStart(2, '0'))}
-                    </span>
-                    <span>{goal}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+          {/* Left Collapsible Card: Goals & Outcomes */}
+          <details
+            id="goals"
+            open
+            className="group scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+              <div>
+                <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
+                <h2 className="mt-0.5 text-lg font-black text-ink">اهداف دوره</h2>
+              </div>
+              <span
+                aria-hidden
+                className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-paper text-xs text-ink-mute transition-transform duration-200 group-open:rotate-180 group-open:border-gold/50 group-open:bg-gold/10 group-open:text-gold"
+              >
+                ▾
+              </span>
+            </summary>
+            <ul className="divide-y divide-line/60 px-6 py-2">
+              {details.goals.map((goal, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 py-3 text-sm leading-7 text-ink-soft"
+                >
+                  <span className="mt-0.5 shrink-0 font-mono text-xs font-black text-gold">
+                    {fa(String(i + 1).padStart(2, '0'))}
+                  </span>
+                  <span>{goal}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
         </div>
       </section>
 
-      {/* ================= ROW 4: CERTIFICATE (RIGHT) ⇄ INSTRUCTOR (LEFT) ================= */}
+      {/* ================= ROW 4: CERTIFICATE ⇄ INSTRUCTOR ================= */}
       <section id="certificate" className="scroll-mt-36 border-t border-line bg-paper-soft py-8 sm:py-10">
-        <div className={`container-x grid items-stretch gap-6 ${instructor ? 'lg:grid-cols-2' : ''}`}>
-          {/* Certificate Box */}
-          <Reveal className="h-full">
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-gold/40 bg-white p-6 shadow-card sm:p-7">
-              <div className={details.certificateImage ? 'grid items-center gap-5 sm:grid-cols-[1fr_11rem]' : ''}>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold/15 text-sm font-black text-gold">
-                      ✓
-                    </span>
-                    <p className="eyebrow">گواهینامه پایان دوره</p>
-                  </div>
-                  <h2 className="mt-3 text-lg font-black text-ink sm:text-xl">
-                    {details.certificateTitle}
-                  </h2>
-                  <p className="mt-2.5 text-sm leading-7 text-ink-soft">
-                    {details.certificateText}
-                  </p>
+        <div className={`container-x grid items-stretch gap-5 ${instructor ? 'lg:grid-cols-2' : ''}`}>
+          {/* Certificate Card */}
+          <div className="relative overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card">
+            <span className="absolute inset-x-0 top-0 h-0.5 bg-gold/70" aria-hidden />
+            <div className={details.certificateImage ? 'grid items-center gap-5 sm:grid-cols-[1fr_10rem]' : ''}>
+              <div>
+                <p className="eyebrow">گواهینامه پایان دوره</p>
+                <h2 className="mt-2 text-lg font-black text-ink">
+                  {details.certificateTitle}
+                </h2>
+                <p className="mt-2.5 text-sm leading-7 text-ink-soft">
+                  {details.certificateText}
+                </p>
+              </div>
+              {details.certificateImage && (
+                <div className="overflow-hidden rounded-xl border border-line bg-paper p-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={details.certificateImage}
+                    alt={`نمونه ${details.certificateTitle}`}
+                    className="aspect-[4/3] w-full rounded-lg object-cover"
+                    loading="lazy"
+                  />
                 </div>
-                {details.certificateImage && (
-                  <div className="overflow-hidden rounded-xl border border-line bg-paper p-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={details.certificateImage}
-                      alt={`نمونه ${details.certificateTitle}`}
-                      className="aspect-[4/3] w-full rounded-lg object-cover"
-                      loading="lazy"
-                    />
-                  </div>
+              )}
+            </div>
+          </div>
+
+          {/* Instructor Card (when linked) */}
+          {instructor && (
+            <div
+              id="instructor"
+              className="relative scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card"
+            >
+              <span className="absolute inset-x-0 top-0 h-0.5 bg-brand/70" aria-hidden />
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                {instructor.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={instructor.photo}
+                    alt={instructor.name}
+                    className="h-16 w-16 shrink-0 rounded-full border border-gold/40 object-cover object-top"
+                  />
+                ) : (
+                  <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-gold/40 bg-brand text-lg font-black text-white">
+                    {instructor.name.trim().charAt(0)}
+                  </span>
                 )}
+                <div className="min-w-0 flex-1">
+                  <p className="eyebrow">مدرس دوره</p>
+                  <h2 className="mt-1.5 text-lg font-extrabold text-ink">{instructor.name}</h2>
+                  {instructor.role && (
+                    <p className="mt-0.5 text-right text-xs font-bold text-brand">
+                      {instructor.role}
+                    </p>
+                  )}
+                  {instructor.bio && (
+                    <p className="mt-2 line-clamp-3 whitespace-pre-line text-sm leading-7 text-ink-soft">
+                      {instructor.bio}
+                    </p>
+                  )}
+                  <Link
+                    href={`/team/${encodeURIComponent(instructor.slug)}/`}
+                    className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline"
+                  >
+                    مشاهده کامل رزومه ←
+                  </Link>
+                </div>
               </div>
             </div>
-          </Reveal>
-
-          {/* Instructor Box (when linked) */}
-          {instructor && (
-            <Reveal delay={0.08} className="h-full">
-              <div
-                id="instructor"
-                className="flex h-full scroll-mt-36 flex-col justify-between rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7"
-              >
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-                  {instructor.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={instructor.photo}
-                      alt={instructor.name}
-                      className="h-20 w-20 shrink-0 rounded-2xl border border-gold/40 object-cover object-top shadow-card"
-                    />
-                  ) : (
-                    <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-gold/40 bg-brand text-xl font-black text-white">
-                      {instructor.name.trim().charAt(0)}
-                    </span>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="eyebrow">مدرس دوره</p>
-                    <h2 className="mt-1.5 text-lg font-extrabold text-ink">{instructor.name}</h2>
-                    {instructor.role && (
-                      <p className="mt-0.5 text-right text-xs font-bold text-brand sm:text-sm">
-                        {instructor.role}
-                      </p>
-                    )}
-                    {instructor.bio && (
-                      <p className="mt-2.5 line-clamp-3 whitespace-pre-line text-sm leading-7 text-ink-soft">
-                        {instructor.bio}
-                      </p>
-                    )}
-                    <Link
-                      href={`/team/${encodeURIComponent(instructor.slug)}/`}
-                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-brand hover:underline"
-                    >
-                      مشاهده کامل رزومه ←
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Reveal>
           )}
         </div>
       </section>
@@ -528,7 +447,7 @@ export default function CourseLandingPage({ params }: Props) {
           </Reveal>
 
           <Reveal>
-            <div className="rounded-3xl bg-white p-6 text-ink shadow-lift sm:p-7">
+            <div className="rounded-2xl bg-white p-6 text-ink shadow-lift sm:p-7">
               <h3 className="mb-4 text-lg font-extrabold text-ink">فرم مشاوره و پیش‌ثبت‌نام</h3>
               <LeadForm
                 subject={`مشاوره و پیش‌ثبت‌نام دوره — ${course.title}`}
