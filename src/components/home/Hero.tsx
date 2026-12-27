@@ -45,7 +45,7 @@ function Scene3D({ fallback }: { fallback: string }) {
       >
         {/* Subtle glow behind logo — no visible background fill */}
         <div
-          className="absolute left-1/2 top-1/2 h-[340px] w-[340px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          className="absolute left-1/2 top-1/2 h-[280px] w-[280px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:h-[330px] sm:w-[330px]"
           style={{
             transform: 'translate(-50%,-50%) translateZ(-40px)',
             background:
@@ -54,7 +54,7 @@ function Scene3D({ fallback }: { fallback: string }) {
         />
         {/* Single gold ring */}
         <div
-          className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/40 sm:h-[350px] sm:w-[350px]"
+          className="absolute left-1/2 top-1/2 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/40 sm:h-[310px] sm:w-[310px]"
           style={{ transform: 'translate(-50%,-50%) translateZ(10px)' }}
         />
         <div className="absolute inset-10 sm:inset-8" style={{ transform: 'translateZ(50px)' }}>

@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 };
 
 const registerCta =
-  'rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-500';
+  'inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-xs font-bold text-white transition-colors hover:bg-brand-500';
 const moreCta =
-  'rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
+  'inline-flex h-9 items-center justify-center rounded-full border border-line bg-paper px-3.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
 
 export default function StandardProgramsPage() {
   const standardCourses = getVisibleCourses().filter((course) => course.model === 'standard');
@@ -72,11 +72,11 @@ export default function StandardProgramsPage() {
                       text={course.blurb}
                       className="mt-2 flex-1 text-sm leading-7 text-ink-soft"
                     />
-                    <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-4">
-                      <span className="text-xs font-semibold text-ink-mute">
+                    <div className="mt-5 space-y-3 border-t border-line pt-4">
+                      <span className="block text-xs font-semibold text-ink-mute">
                         {fa(course.sessions)} مبحث · {fa(course.hours)} ساعت
                       </span>
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="grid grid-cols-2 gap-2">
                         <Link
                           href={`/programs/${encodeURIComponent(course.id)}/`}
                           className={moreCta}
@@ -103,7 +103,7 @@ export default function StandardProgramsPage() {
               <h3 className="text-xl font-black text-ink sm:text-2xl">
                 نیاز به راهنمایی برای انتخاب دوره دارید؟
               </h3>
-              <p className="mx-auto mt-3 max-w-xl text-xs leading-7 text-ink-soft sm:text-sm">
+              <p className="mx-auto mt-3 max-w-xl !text-center text-xs leading-7 text-ink-soft sm:text-sm">
                 با مشاوران آموزش آکادمی ریتیل ایران در ارتباط باشید تا متناسب با جایگاه شغلی و مسیر حرفه‌ای شما، دوره مناسب معرفی شود.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

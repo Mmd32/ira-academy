@@ -56,6 +56,12 @@ export default function CourseLandingPage({ params }: Props) {
     .map((p) => p.trim())
     .filter(Boolean);
 
+  const heroSummary = course.blurb
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join(' ');
+
   const navLinks = [
     { href: '#about', label: 'درباره دوره' },
     { href: '#at-a-glance', label: 'دوره در یک نگاه' },
@@ -175,9 +181,11 @@ export default function CourseLandingPage({ params }: Props) {
             {course.title}
           </h1>
 
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
-            {aboutParagraphs[0]}
-          </p>
+          {heroSummary && (
+            <p className="mt-3 max-w-2xl text-right text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+              {heroSummary}
+            </p>
+          )}
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a href="#register" className="btn-gold !px-6 !py-2.5 text-xs sm:text-sm">
@@ -197,7 +205,7 @@ export default function CourseLandingPage({ params }: Props) {
         aria-label="بخش‌های صفحه دوره"
         className="sticky top-[var(--nav-h)] z-20 border-b border-line bg-white/95 backdrop-blur-md"
       >
-        <div className="container-x flex items-center gap-1 overflow-x-auto py-2.5 text-xs font-bold sm:gap-2 sm:text-[13px]">
+        <div className="container-x flex items-center gap-1 overflow-x-auto py-2.5 text-xs font-bold [scrollbar-width:none] sm:gap-2 sm:text-[13px] [&::-webkit-scrollbar]:hidden">
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -216,7 +224,7 @@ export default function CourseLandingPage({ params }: Props) {
           {/* ---------- RIGHT COLUMN: EDITORIAL COURSE SECTIONS ---------- */}
           <div className="min-w-0 space-y-10">
             {/* 1. About Course */}
-            <section id="about" className="scroll-mt-32">
+            <section id="about" className="scroll-mt-36">
               <Reveal>
                 <p className="eyebrow">معرفی کامل</p>
                 <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
@@ -230,7 +238,7 @@ export default function CourseLandingPage({ params }: Props) {
 
             {/* 2. Syllabus */}
             {details.syllabus.length > 0 && (
-              <section id="syllabus" className="scroll-mt-32 border-t border-line pt-8">
+              <section id="syllabus" className="scroll-mt-36 border-t border-line pt-8">
                 <Reveal>
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
@@ -287,7 +295,7 @@ export default function CourseLandingPage({ params }: Props) {
             )}
 
             {/* 3. Target Audience */}
-            <section id="audience" className="scroll-mt-32 border-t border-line pt-8">
+            <section id="audience" className="scroll-mt-36 border-t border-line pt-8">
               <Reveal>
                 <p className="eyebrow">این دوره برای چه کسانی مناسب است؟</p>
                 <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">مخاطبین دوره</h2>
@@ -308,7 +316,7 @@ export default function CourseLandingPage({ params }: Props) {
             </section>
 
             {/* 4. Goals & Outcomes */}
-            <section id="goals" className="scroll-mt-32 border-t border-line pt-8">
+            <section id="goals" className="scroll-mt-36 border-t border-line pt-8">
               <Reveal>
                 <p className="eyebrow">دستاوردهای آموزشی</p>
                 <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">اهداف دوره</h2>
@@ -318,10 +326,10 @@ export default function CourseLandingPage({ params }: Props) {
                       key={i}
                       className="flex items-start gap-3.5 rounded-2xl border border-line bg-white p-4 shadow-card"
                     >
-                      <span className="font-mono text-lg font-black leading-none text-gold">
+                      <span className="mt-0.5 font-mono text-base font-black leading-none text-gold">
                         {fa(String(i + 1).padStart(2, '0'))}
                       </span>
-                      <p className="text-sm leading-7 text-ink-soft">{goal}</p>
+                      <p className="text-right text-sm leading-7 text-ink-soft">{goal}</p>
                     </div>
                   ))}
                 </div>
@@ -329,7 +337,7 @@ export default function CourseLandingPage({ params }: Props) {
             </section>
 
             {/* 5. Certificate */}
-            <section id="certificate" className="scroll-mt-32 border-t border-line pt-8">
+            <section id="certificate" className="scroll-mt-36 border-t border-line pt-8">
               <Reveal>
                 <div className="overflow-hidden rounded-2xl border border-gold/40 bg-paper p-6 sm:p-7">
                   <div className={details.certificateImage ? 'grid items-center gap-6 sm:grid-cols-[1fr_14rem]' : ''}>
@@ -360,7 +368,7 @@ export default function CourseLandingPage({ params }: Props) {
 
             {/* 6. Instructor */}
             {instructor && (
-              <section id="instructor" className="scroll-mt-32 border-t border-line pt-8">
+              <section id="instructor" className="scroll-mt-36 border-t border-line pt-8">
                 <Reveal>
                   <p className="eyebrow">راهبر آموزشی</p>
                   <h2 className="mt-2.5 text-xl font-black text-ink sm:text-2xl">مدرس دوره</h2>
@@ -380,7 +388,7 @@ export default function CourseLandingPage({ params }: Props) {
                     <div className="min-w-0 flex-1">
                       <h3 className="text-lg font-extrabold text-ink">{instructor.name}</h3>
                       {instructor.role && (
-                        <p className="mt-0.5 text-xs font-bold text-brand sm:text-sm">{instructor.role}</p>
+                        <p className="mt-0.5 text-right text-xs font-bold text-brand sm:text-sm">{instructor.role}</p>
                       )}
                       {instructor.bio && (
                         <p className="mt-3 line-clamp-4 whitespace-pre-line text-sm leading-7 text-ink-soft">
@@ -401,7 +409,7 @@ export default function CourseLandingPage({ params }: Props) {
           </div>
 
           {/* ---------- LEFT COLUMN: STICKY "دوره در یک نگاه" CARD ---------- */}
-          <aside id="at-a-glance" className="scroll-mt-32 lg:sticky lg:top-[calc(var(--nav-h)+4rem)]">
+          <aside id="at-a-glance" className="order-first scroll-mt-36 lg:order-none lg:sticky lg:top-[calc(var(--nav-h)+3.75rem)]">
             <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-lift">
               <div className="navy-stage relative px-5 py-4 text-white">
                 <div className="navy-grid absolute inset-0" aria-hidden />
@@ -524,7 +532,7 @@ export default function CourseLandingPage({ params }: Props) {
                     {other.audience}
                   </span>
                   <h3 className="mt-3 text-base font-extrabold leading-7 text-ink">{other.title}</h3>
-                  <p className="mt-1.5 flex-1 text-xs font-semibold text-ink-mute">
+                  <p className="mt-1.5 flex-1 text-right text-xs font-semibold text-ink-mute">
                     {fa(other.sessions)} مبحث · {fa(other.hours)} ساعت
                   </p>
                   <span className="mt-3 text-xs font-bold text-brand">توضیحات بیشتر ←</span>

@@ -37,9 +37,9 @@ export const metadata: Metadata = {
 };
 
 const registerCta =
-  'rounded-full bg-brand px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-500';
+  'inline-flex h-9 items-center justify-center rounded-full bg-brand px-4 text-xs font-bold text-white transition-colors hover:bg-brand-500';
 const moreCta =
-  'rounded-full border border-line bg-paper px-3.5 py-1.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
+  'inline-flex h-9 items-center justify-center rounded-full border border-line bg-paper px-3.5 text-xs font-bold text-ink transition-colors hover:border-brand hover:bg-white hover:text-brand';
 
 export default function ProgramsPage() {
   const SHOW_FEATURED = isOn('programs.featured');
@@ -153,11 +153,11 @@ export default function ProgramsPage() {
                                   {course.title}
                                 </h4>
                                 <CourseBlurb text={course.blurb} className="mt-2 flex-1 text-sm leading-7 text-ink-soft" />
-                                <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5 border-t border-line pt-4">
-                                  <span className="text-xs font-semibold text-ink-mute">
+                                <div className="mt-5 space-y-3 border-t border-line pt-4">
+                                  <span className="block text-xs font-semibold text-ink-mute">
                                     {fa(course.sessions)} مبحث · {fa(course.hours)} ساعت
                                   </span>
-                                  <div className="flex flex-wrap items-center gap-2">
+                                  <div className="grid grid-cols-2 gap-2">
                                     <Link
                                       href={`/programs/${encodeURIComponent(course.id)}/`}
                                       className={moreCta}
