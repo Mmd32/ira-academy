@@ -49,16 +49,16 @@ export function CourseSyllabusAccordion({
         </div>
       </div>
 
-      <div className="mt-5 grid items-start gap-3.5 md:grid-cols-2">
+      <div className="mt-5 grid items-start gap-4 md:grid-cols-2">
         {modules.map((mod, idx) => {
           const isOpen = openSet.has(idx);
           return (
             <div
               key={`${mod.title}-${idx}`}
-              className={`overflow-hidden rounded-2xl border bg-white transition-all duration-200 ${
+              className={`overflow-hidden rounded-3xl border bg-white transition-all duration-200 ${
                 isOpen
-                  ? 'border-brand/30 shadow-card'
-                  : 'border-line hover:border-brand/25'
+                  ? 'border-brand/25 shadow-card'
+                  : 'border-line/90 hover:border-brand/25 hover:shadow-card'
               }`}
             >
               <button

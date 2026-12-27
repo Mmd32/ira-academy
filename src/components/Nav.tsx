@@ -30,8 +30,16 @@ export function Nav({ labels }: { labels: NavLabels }) {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Course landing pages open with a floating rounded hero card on the light canvas,
+  // so the navbar stays solid light there instead of white-on-transparent.
+  const isCourseLanding =
+    Boolean(pathname?.startsWith('/programs/')) &&
+    pathname !== '/programs/' &&
+    pathname !== '/programs' &&
+    !pathname.startsWith('/programs/standard');
+
   // Transparent (over the navy hero) only at the very top with the menu closed.
-  const overHero = !scrolled && !open;
+  const overHero = !scrolled && !open && !isCourseLanding;
 
   return (
     <motion.header
@@ -39,7 +47,7 @@ export function Nav({ labels }: { labels: NavLabels }) {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || open ? 'border-b border-line bg-paper/95 backdrop-blur-xl' : 'bg-transparent'
+        !overHero ? 'border-b border-line bg-paper/95 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <div className="container-x flex h-[var(--nav-h)] items-center justify-between gap-2 sm:gap-4">

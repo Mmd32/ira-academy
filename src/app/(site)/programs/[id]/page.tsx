@@ -18,6 +18,14 @@ export const dynamic = 'force-dynamic';
 
 type Props = { params: { id: string } };
 
+const COURSE_HERO_IMAGES: Record<string, string> = {
+  'store-management-1': '/media/articles/browsing-not-buying.webp',
+  'store-management-2': '/media/articles/retail-brand-touchpoint.webp',
+  'visual-merchandising': '/media/articles/retail-boutique.webp',
+  'fnb-cafe-management': '/media/academy-about.webp',
+  franchise: '/media/articles/retail-brand-touchpoint.webp',
+};
+
 export function generateMetadata({ params }: Props): Metadata {
   const course = getCourseById(params.id);
   if (!course) return {};
@@ -48,6 +56,7 @@ export default function CourseLandingPage({ params }: Props) {
   const site = getSite();
   const details = resolveCourseDetails(course.id, course.blurb, course.audience, course.details);
   const instructor = details.instructorSlug ? getPerson(details.instructorSlug) : undefined;
+  const heroPhoto = COURSE_HERO_IMAGES[course.id] ?? '/media/academy-about.webp';
   const others = getVisibleCourses()
     .filter((c) => c.model === course.model && c.id !== course.id)
     .slice(0, 3);
@@ -59,7 +68,7 @@ export default function CourseLandingPage({ params }: Props) {
 
   const navLinks = [
     { href: '#about', label: 'درباره دوره' },
-    { href: '#at-a-glance', label: 'مشخصات دوره' },
+    { href: '#at-a-glance', label: 'دوره در یک نگاه' },
     ...(details.syllabus.length > 0 ? [{ href: '#syllabus', label: 'سرفصل‌ها' }] : []),
     { href: '#audience', label: 'مخاطبین و اهداف' },
     { href: '#certificate', label: instructor ? 'گواهینامه و مدرس' : 'گواهینامه' },
@@ -96,7 +105,7 @@ export default function CourseLandingPage({ params }: Props) {
   ];
 
   return (
-    <>
+    <div className="bg-paper">
       <JsonLd data={courseSchema} />
       <JsonLd
         data={breadcrumbSchema([
@@ -109,71 +118,91 @@ export default function CourseLandingPage({ params }: Props) {
         ])}
       />
 
-      {/* ================= COMPACT EXECUTIVE HERO ================= */}
-      <header className="navy-stage relative overflow-hidden text-white">
-        <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative pb-6 pt-[calc(var(--nav-h)+1rem)] sm:pb-7">
-          <nav aria-label="مسیر" className="flex flex-wrap items-center gap-2 text-xs text-white/55">
-            <Link href="/" className="transition-colors hover:text-gold-soft">
-              خانه
-            </Link>
-            <span className="text-gold/60">←</span>
-            <Link href="/programs/standard/" className="transition-colors hover:text-gold-soft">
-              دوره‌های استاندارد
-            </Link>
-          </nav>
-
-          <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="min-w-0">
-              <h1 className="text-balance text-xl font-black leading-[1.45] text-white sm:text-2xl lg:text-3xl">
-                {course.title}
-              </h1>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">
-                <span>{fa(course.hours)} ساعت · {fa(course.sessions)} مبحث</span>
-                <span className="text-gold/60">•</span>
-                <span>{details.format}</span>
-                {course.audience && (
-                  <>
-                    <span className="text-gold/60">•</span>
-                    <span>{course.audience}</span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <a
-              href="#register"
-              className="btn-gold w-fit shrink-0 !px-6 !py-2.5 text-xs sm:text-sm"
-            >
-              مشاوره و ثبت‌نام ←
-            </a>
+      {/* ================= FLOATING ROUNDED HERO BANNER WITH PHOTO FADE ================= */}
+      <div className="container-x pt-[calc(var(--nav-h)+1.25rem)]">
+        <header className="relative overflow-hidden rounded-3xl bg-[#0E1A40] text-white shadow-lift">
+          {/* Left photographic stage smoothly fading into the deep navy canvas */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] sm:block" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroPhoto}
+              alt=""
+              className="h-full w-full object-cover object-center opacity-85"
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(14,26,64,0.12) 0%, rgba(14,26,64,0.45) 45%, rgba(14,26,64,0.92) 78%, #0E1A40 100%)',
+              }}
+            />
           </div>
-        </div>
-      </header>
 
-      {/* ================= STICKY SECTION NAV ================= */}
-      <nav
-        aria-label="بخش‌های صفحه دوره"
-        className="sticky top-[var(--nav-h)] z-20 border-b border-line bg-white/95 backdrop-blur-md"
-      >
-        <div className="container-x flex items-center gap-1 overflow-x-auto py-2 text-xs font-bold [scrollbar-width:none] sm:gap-2 [&::-webkit-scrollbar]:hidden">
+          <div className="relative z-10 px-6 py-7 sm:max-w-[66%] sm:px-9 sm:py-9 lg:px-10 lg:py-10">
+            <nav aria-label="مسیر" className="flex flex-wrap items-center gap-2 text-xs text-white/60">
+              <Link href="/" className="transition-colors hover:text-gold-soft">
+                خانه
+              </Link>
+              <span className="text-gold/60">·</span>
+              <Link href="/programs/standard/" className="transition-colors hover:text-gold-soft">
+                دوره‌های استاندارد
+              </Link>
+              <span className="text-gold/60">·</span>
+              <span className="text-white/80">
+                {fa(course.hours)} ساعت · {fa(course.sessions)} مبحث
+              </span>
+            </nav>
+
+            <h1 className="mt-3 text-balance text-xl font-black leading-[1.45] text-white sm:text-2xl lg:text-[2rem]">
+              {course.title}
+            </h1>
+
+            <p className="mt-2 text-right text-xs leading-6 text-white/70 sm:text-sm">
+              {course.audience ? `ویژه ${course.audience} · ` : ''}
+              {details.format} · {details.certificateTitle}
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href="#register"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-xs font-extrabold text-ink shadow-card transition-all hover:-translate-y-0.5 hover:bg-gold-soft sm:text-sm"
+              >
+                <span>مشاوره و پیش‌ثبت‌نام</span>
+                <span aria-hidden>←</span>
+              </a>
+              {details.syllabus.length > 0 && (
+                <a
+                  href="#syllabus"
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-5 text-xs font-bold text-white backdrop-blur-sm transition-colors hover:border-gold/60 hover:bg-white/10 sm:text-sm"
+                >
+                  سرفصل‌های دوره
+                </a>
+              )}
+            </div>
+          </div>
+        </header>
+      </div>
+
+      {/* ================= STICKY QUICK NAVIGATION ================= */}
+      <div className="sticky top-[var(--nav-h)] z-20 mt-4 border-y border-line/80 bg-paper/90 backdrop-blur-md">
+        <div className="container-x flex items-center gap-1 overflow-x-auto py-2 text-xs font-bold [scrollbar-width:none] sm:gap-1.5 [&::-webkit-scrollbar]:hidden">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="shrink-0 rounded-full px-3 py-1.5 text-ink-soft transition-colors hover:bg-brand/5 hover:text-brand"
+              className="shrink-0 rounded-full px-3.5 py-1.5 text-ink-soft transition-colors hover:bg-white hover:text-brand hover:shadow-sm"
             >
               {item.label}
             </a>
           ))}
         </div>
-      </nav>
+      </div>
 
-      {/* ================= ROW 1: ABOUT (RIGHT) ⇄ AT-A-GLANCE (LEFT) ================= */}
-      <section id="about" className="scroll-mt-36 bg-white py-8 sm:py-10">
-        <div className="container-x grid items-start gap-8 lg:grid-cols-[1.35fr_1fr]">
-          {/* Right: Clean editorial About text + subtle 3-step arrow bar */}
-          <div className="min-w-0">
+      {/* ================= ROW 1: ABOUT CARD (RIGHT) ⇄ AT-A-GLANCE CARD (LEFT) ================= */}
+      <section id="about" className="scroll-mt-36 py-7 sm:py-8">
+        <div className="container-x grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
+          {/* Right: Clean White About Card */}
+          <div className="rounded-3xl border border-line/90 bg-white p-6 shadow-card sm:p-8">
             <p className="eyebrow">معرفی دوره</p>
             <h2 className="mt-2 text-xl font-black text-ink sm:text-2xl">درباره دوره</h2>
 
@@ -184,9 +213,9 @@ export default function CourseLandingPage({ params }: Props) {
             </div>
 
             {/* Clean minimal 3-step progression with arrows */}
-            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-xs font-bold text-ink sm:gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line/80 pt-5 text-xs font-bold text-ink sm:gap-2.5">
               {journeySteps.map((step, idx) => (
-                <div key={step.num} className="flex items-center gap-2 sm:gap-3">
+                <div key={step.num} className="flex items-center gap-2 sm:gap-2.5">
                   <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-1.5">
                     <span className="font-mono text-[11px] font-black text-gold">{step.num}</span>
                     <span>{step.title}</span>
@@ -202,7 +231,7 @@ export default function CourseLandingPage({ params }: Props) {
           {/* Left: Executive Architectural At-a-Glance Card */}
           <aside
             id="at-a-glance"
-            className="order-first scroll-mt-36 overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-lift lg:order-none"
+            className="order-first scroll-mt-36 overflow-hidden rounded-3xl border border-brand/15 bg-white shadow-lift lg:order-none"
           >
             {/* Navy Top Stage with Key Metrics */}
             <div className="navy-stage relative border-b border-gold/25 px-5 pb-5 pt-4 text-white">
@@ -214,7 +243,7 @@ export default function CourseLandingPage({ params }: Props) {
                 </span>
               </div>
 
-              <div className="relative mt-4 grid grid-cols-2 divide-x divide-x-reverse divide-white/15 rounded-xl border border-white/10 bg-white/[0.06] py-3 text-center">
+              <div className="relative mt-4 grid grid-cols-2 divide-x divide-x-reverse divide-white/15 rounded-2xl border border-white/10 bg-white/[0.06] py-3 text-center">
                 <div className="px-2">
                   <div className="text-lg font-black leading-none text-gold-soft">
                     {course.hours > 0 ? fa(course.hours) : '—'}
@@ -230,7 +259,7 @@ export default function CourseLandingPage({ params }: Props) {
               </div>
             </div>
 
-            {/* 2x2 Architectural Spec Grid — label above value, zero empty gap */}
+            {/* 2x2 Architectural Spec Grid */}
             <div className="grid grid-cols-2 divide-y divide-line/70">
               <div className="border-l border-line/70 p-4">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-mute">
@@ -337,7 +366,7 @@ export default function CourseLandingPage({ params }: Props) {
 
       {/* ================= ROW 2: EXPANDABLE / COLLAPSIBLE SYLLABUS CARDS ================= */}
       {details.syllabus.length > 0 && (
-        <section id="syllabus" className="scroll-mt-36 border-y border-line bg-paper-soft py-8 sm:py-10">
+        <section id="syllabus" className="scroll-mt-36 py-4 sm:py-6">
           <div className="container-x">
             <CourseSyllabusAccordion modules={details.syllabus} sessionsCount={course.sessions} />
           </div>
@@ -345,14 +374,14 @@ export default function CourseLandingPage({ params }: Props) {
       )}
 
       {/* ================= ROW 3: COLLAPSIBLE SIDE-BY-SIDE AUDIENCE ⇄ GOALS ================= */}
-      <section id="audience" className="scroll-mt-36 bg-white py-8 sm:py-10">
+      <section id="audience" className="scroll-mt-36 py-4 sm:py-6">
         <div className="container-x grid items-start gap-5 lg:grid-cols-2">
           {/* Right Collapsible Card: Target Audience */}
           <details
             open
-            className="group overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+            className="group overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/50 [&::-webkit-details-marker]:hidden">
               <div>
                 <p className="text-[11px] font-bold text-brand">مناسب برای چه کسانی؟</p>
                 <h2 className="mt-0.5 text-lg font-black text-ink">مخاطبین دوره</h2>
@@ -381,9 +410,9 @@ export default function CourseLandingPage({ params }: Props) {
           <details
             id="goals"
             open
-            className="group scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white shadow-card"
+            className="group scroll-mt-36 overflow-hidden rounded-3xl border border-line/90 bg-white shadow-card"
           >
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line group-open:bg-paper/60 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 border-b border-transparent px-6 py-4 transition-colors group-open:border-line/80 group-open:bg-paper/50 [&::-webkit-details-marker]:hidden">
               <div>
                 <p className="text-[11px] font-bold text-gold">دستاوردهای آموزشی</p>
                 <h2 className="mt-0.5 text-lg font-black text-ink">اهداف دوره</h2>
@@ -413,10 +442,10 @@ export default function CourseLandingPage({ params }: Props) {
       </section>
 
       {/* ================= ROW 4: CERTIFICATE ⇄ INSTRUCTOR ================= */}
-      <section id="certificate" className="scroll-mt-36 border-t border-line bg-paper-soft py-8 sm:py-10">
+      <section id="certificate" className="scroll-mt-36 py-4 sm:py-6">
         <div className={`container-x grid items-stretch gap-5 ${instructor ? 'lg:grid-cols-2' : ''}`}>
           {/* Certificate Card */}
-          <div className="relative overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card">
+          <div className="relative overflow-hidden rounded-3xl border border-line/90 bg-white p-6 shadow-card sm:p-7">
             <span className="absolute inset-x-0 top-0 h-0.5 bg-gold/70" aria-hidden />
             <div className={details.certificateImage ? 'grid items-center gap-5 sm:grid-cols-[1fr_10rem]' : ''}>
               <div>
@@ -429,12 +458,12 @@ export default function CourseLandingPage({ params }: Props) {
                 </p>
               </div>
               {details.certificateImage && (
-                <div className="overflow-hidden rounded-xl border border-line bg-paper p-1.5">
+                <div className="overflow-hidden rounded-2xl border border-line bg-paper p-1.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={details.certificateImage}
                     alt={`نمونه ${details.certificateTitle}`}
-                    className="aspect-[4/3] w-full rounded-lg object-cover"
+                    className="aspect-[4/3] w-full rounded-xl object-cover"
                     loading="lazy"
                   />
                 </div>
@@ -446,7 +475,7 @@ export default function CourseLandingPage({ params }: Props) {
           {instructor && (
             <div
               id="instructor"
-              className="relative scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white p-6 shadow-card"
+              className="relative scroll-mt-36 overflow-hidden rounded-3xl border border-line/90 bg-white p-6 shadow-card sm:p-7"
             >
               <span className="absolute inset-x-0 top-0 h-0.5 bg-brand/70" aria-hidden />
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
@@ -488,49 +517,53 @@ export default function CourseLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ================= ROW 5: PRE-REGISTRATION & CONSULTATION FORM ================= */}
-      <section id="register" className="navy-stage relative scroll-mt-24 overflow-hidden py-10 text-white sm:py-12">
-        <div className="navy-grid absolute inset-0" aria-hidden />
-        <div className="container-x relative grid items-center gap-8 lg:grid-cols-2">
-          <Reveal>
-            <div>
-              <p className="eyebrow-light flex items-center gap-3">
-                مشاوره و پیش‌ثبت‌نام دوره
-                <span className="h-px w-10 bg-gold/50" />
-              </p>
-              <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">
-                {course.title}
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-8 text-white/75 sm:text-base">
-                فرم روبه‌رو را تکمیل کنید تا کارشناسان آموزش آکادمی ریتیل ایران برای ارائه جزئیات کامل،
-                شهریه، تقویم برگزاری و نهایی‌سازی ثبت‌نام با شما تماس بگیرند.
-              </p>
-              {(site.phone || site.phone2) && (
-                <div className="mt-5 w-fit rounded-full border border-gold/40 bg-gold/10 px-5 py-2.5 text-base font-black text-gold-soft">
-                  <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
+      {/* ================= ROW 5: FLOATING ROUNDED PRE-REGISTRATION BANNER ================= */}
+      <section id="register" className="scroll-mt-24 py-6 sm:py-8">
+        <div className="container-x">
+          <div className="navy-stage relative overflow-hidden rounded-3xl p-6 text-white shadow-lift sm:p-9 lg:p-10">
+            <div className="navy-grid absolute inset-0" aria-hidden />
+            <div className="relative grid items-center gap-8 lg:grid-cols-2">
+              <Reveal>
+                <div>
+                  <p className="eyebrow-light flex items-center gap-3">
+                    مشاوره و پیش‌ثبت‌نام دوره
+                    <span className="h-px w-10 bg-gold/50" />
+                  </p>
+                  <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">
+                    {course.title}
+                  </h2>
+                  <p className="mt-3 max-w-xl text-sm leading-8 text-white/75 sm:text-base">
+                    فرم روبه‌رو را تکمیل کنید تا کارشناسان آموزش آکادمی ریتیل ایران برای ارائه جزئیات کامل،
+                    شهریه، تقویم برگزاری و نهایی‌سازی ثبت‌نام با شما تماس بگیرند.
+                  </p>
+                  {(site.phone || site.phone2) && (
+                    <div className="mt-5 w-fit rounded-full border border-gold/40 bg-gold/10 px-5 py-2.5 text-base font-black text-gold-soft">
+                      <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-          </Reveal>
+              </Reveal>
 
-          <Reveal>
-            <div className="rounded-2xl bg-white p-6 text-ink shadow-lift sm:p-7">
-              <h3 className="mb-4 text-lg font-extrabold text-ink">فرم مشاوره و پیش‌ثبت‌نام</h3>
-              <LeadForm
-                subject={`مشاوره و پیش‌ثبت‌نام دوره — ${course.title}`}
-                cta="ثبت درخواست مشاوره و ثبت‌نام"
-                email={String(site.email ?? '')}
-                fields={['name', 'phone', 'company', 'note']}
-                labels={{ company: 'فروشگاه یا سازمان (اختیاری)', note: 'سؤال یا توضیح (اختیاری)' }}
-              />
+              <Reveal>
+                <div className="rounded-2xl bg-white p-6 text-ink shadow-lift sm:p-7">
+                  <h3 className="mb-4 text-lg font-extrabold text-ink">فرم مشاوره و پیش‌ثبت‌نام</h3>
+                  <LeadForm
+                    subject={`مشاوره و پیش‌ثبت‌نام دوره — ${course.title}`}
+                    cta="ثبت درخواست مشاوره و ثبت‌نام"
+                    email={String(site.email ?? '')}
+                    fields={['name', 'phone', 'company', 'note']}
+                    labels={{ company: 'فروشگاه یا سازمان (اختیاری)', note: 'سؤال یا توضیح (اختیاری)' }}
+                  />
+                </div>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
         </div>
       </section>
 
       {/* ================= ROW 6: OTHER STANDARD COURSES ================= */}
       {others.length > 0 && (
-        <section className="section border-t border-line bg-white">
+        <section className="pb-10 pt-4 sm:pb-12">
           <div className="container-x">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -549,7 +582,7 @@ export default function CourseLandingPage({ params }: Props) {
                 <Link
                   key={other.id}
                   href={`/programs/${encodeURIComponent(other.id)}/`}
-                  className="card flex flex-col p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-lift"
+                  className="flex flex-col rounded-3xl border border-line/90 bg-white p-5 shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-brand-400/50 hover:shadow-lift"
                 >
                   <span className="w-fit rounded-full border border-brand/10 bg-brand/5 px-2.5 py-0.5 text-[10px] font-bold text-brand-600">
                     {other.audience}
@@ -565,6 +598,6 @@ export default function CourseLandingPage({ params }: Props) {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }
