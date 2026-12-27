@@ -89,21 +89,6 @@ export default function CourseLandingPage({ params }: Props) {
       : {}),
   };
 
-  const glanceRows: { label: string; value: string; href?: string }[] = [
-    {
-      label: 'مدت دوره',
-      value:
-        course.hours > 0
-          ? `${fa(course.hours)} ساعت (${fa(course.sessions)} مبحث)`
-          : `${fa(course.sessions)} مبحث`,
-    },
-    { label: 'نحوه اجرا', value: details.format },
-    { label: 'تاریخ شروع', value: details.startDate || 'در حال تکمیل ظرفیت' },
-    { label: 'زمان برگزاری', value: details.schedule || 'هماهنگی با گروه دوره' },
-    { label: 'شهریه دوره', value: details.price || 'استعلام در مشاوره' },
-    { label: 'گواهینامه', value: details.certificateTitle, href: '#certificate' },
-  ];
-
   const journeySteps = [
     { num: '۰۱', title: 'آموزش استاندارد' },
     { num: '۰۲', title: 'تمرین و ابزار عملی' },
@@ -214,55 +199,137 @@ export default function CourseLandingPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Left: Clean hairline At-a-Glance Card */}
+          {/* Left: Executive Architectural At-a-Glance Card */}
           <aside
             id="at-a-glance"
-            className="order-first scroll-mt-36 overflow-hidden rounded-2xl border border-line bg-white shadow-card lg:order-none"
+            className="order-first scroll-mt-36 overflow-hidden rounded-2xl border border-brand/15 bg-white shadow-lift lg:order-none"
           >
-            <div className="flex items-center justify-between border-b border-line bg-paper px-5 py-3.5">
-              <h2 className="text-sm font-black text-ink">دوره در یک نگاه</h2>
-              <span className="rounded-full bg-brand/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-brand">
-                Retail PRO
-              </span>
+            {/* Navy Top Stage with Key Metrics */}
+            <div className="navy-stage relative border-b border-gold/25 px-5 pb-5 pt-4 text-white">
+              <div className="navy-grid absolute inset-0" aria-hidden />
+              <div className="relative flex items-center justify-between gap-2">
+                <h2 className="text-sm font-black text-white">دوره در یک نگاه</h2>
+                <span className="rounded-full border border-gold/40 bg-gold/15 px-2.5 py-0.5 font-mono text-[10px] font-bold tracking-wide text-gold-soft">
+                  Retail PRO
+                </span>
+              </div>
+
+              <div className="relative mt-4 grid grid-cols-2 divide-x divide-x-reverse divide-white/15 rounded-xl border border-white/10 bg-white/[0.06] py-3 text-center">
+                <div className="px-2">
+                  <div className="text-lg font-black leading-none text-gold-soft">
+                    {course.hours > 0 ? fa(course.hours) : '—'}
+                  </div>
+                  <div className="mt-1 text-[11px] font-medium text-white/70">ساعت آموزش</div>
+                </div>
+                <div className="px-2">
+                  <div className="text-lg font-black leading-none text-gold-soft">
+                    {course.sessions > 0 ? fa(course.sessions) : '—'}
+                  </div>
+                  <div className="mt-1 text-[11px] font-medium text-white/70">مبحث تخصصی</div>
+                </div>
+              </div>
             </div>
 
-            <dl className="divide-y divide-line/70 px-5 text-xs">
-              {glanceRows.map((row) => (
-                <div key={row.label} className="flex items-center justify-between gap-4 py-3">
-                  <dt className="shrink-0 font-semibold text-ink-mute">{row.label}</dt>
-                  <dd className="text-left font-bold text-ink">
-                    {row.href ? (
-                      <a href={row.href} className="text-brand hover:underline">
-                        {row.value}
-                      </a>
-                    ) : (
-                      row.value
-                    )}
-                  </dd>
+            {/* 2x2 Architectural Spec Grid — label above value, zero empty gap */}
+            <div className="grid grid-cols-2 divide-y divide-line/70">
+              <div className="border-l border-line/70 p-4">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-mute">
+                  <svg className="h-3.5 w-3.5 shrink-0 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  <span>نحوه اجرا</span>
                 </div>
-              ))}
-            </dl>
+                <div className="mt-1.5 text-xs font-extrabold leading-5 text-ink">
+                  {details.format}
+                </div>
+              </div>
 
-            <div className="space-y-2.5 border-t border-line bg-paper/70 px-5 py-4">
+              <div className="p-4">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-mute">
+                  <svg className="h-3.5 w-3.5 shrink-0 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>تاریخ شروع</span>
+                </div>
+                <div className="mt-1.5 text-xs font-extrabold leading-5 text-ink">
+                  {details.startDate || 'در حال تکمیل ظرفیت'}
+                </div>
+              </div>
+
+              <div className="border-l border-line/70 p-4">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-mute">
+                  <svg className="h-3.5 w-3.5 shrink-0 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>زمان برگزاری</span>
+                </div>
+                <div className="mt-1.5 text-xs font-extrabold leading-5 text-ink">
+                  {details.schedule || 'هماهنگی با گروه دوره'}
+                </div>
+              </div>
+
+              <div className="p-4">
+                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-ink-mute">
+                  <svg className="h-3.5 w-3.5 shrink-0 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                  </svg>
+                  <span>شهریه دوره</span>
+                </div>
+                <div className="mt-1.5 text-xs font-extrabold leading-5 text-ink">
+                  {details.price || 'استعلام در مشاوره'}
+                </div>
+              </div>
+            </div>
+
+            {/* Certificate Strip */}
+            <a
+              href="#certificate"
+              className="group flex items-center justify-between gap-3 border-t border-line/70 bg-paper/60 px-4 py-3 transition-colors hover:bg-brand/[0.04]"
+            >
+              <span className="flex min-w-0 items-center gap-2.5">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-gold/15 text-xs font-black text-gold">
+                  ✓
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-semibold text-ink-mute">گواهینامه پایان دوره</span>
+                  <span className="block truncate text-xs font-extrabold text-brand group-hover:underline">
+                    {details.certificateTitle}
+                  </span>
+                </span>
+              </span>
+              <span aria-hidden className="shrink-0 text-xs text-brand/60 transition-transform group-hover:-translate-x-0.5">
+                ←
+              </span>
+            </a>
+
+            {/* Actions & Direct Phone Footer */}
+            <div className="space-y-3 border-t border-line bg-white p-4 sm:p-5">
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href="#register"
+                  className="inline-flex h-10 items-center justify-center rounded-xl bg-brand px-3 text-xs font-bold text-white shadow-card transition-all hover:bg-brand-500 hover:shadow-lift"
+                >
+                  پیش‌ثبت‌نام و مشاوره
+                </a>
+                <Link
+                  href={`/register/?course=${encodeURIComponent(course.id)}`}
+                  className="inline-flex h-10 items-center justify-center rounded-xl border border-brand/25 bg-paper px-3 text-xs font-bold text-brand transition-colors hover:border-brand hover:bg-brand/5"
+                >
+                  ثبت‌نام مستقیم
+                </Link>
+              </div>
+
               {(site.phone || site.phone2) && (
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-semibold text-ink-mute">مشاوره تلفنی:</span>
+                <div className="flex items-center justify-center gap-2 rounded-xl bg-paper px-3 py-2 text-xs">
+                  <svg className="h-3.5 w-3.5 shrink-0 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                  </svg>
+                  <span className="font-semibold text-ink-mute">مشاوره:</span>
                   <span className="font-black text-brand">
                     <PhoneLinks numbers={[String(site.phone ?? ''), String(site.phone2 ?? '')]} />
                   </span>
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-2 pt-1">
-                <a href="#register" className="btn-gold !px-3 !py-2 text-center text-xs">
-                  پیش‌ثبت‌نام
-                </a>
-                <Link
-                  href={`/register/?course=${encodeURIComponent(course.id)}`}
-                  className="btn-secondary !px-3 !py-2 text-center text-xs"
-                >
-                  ثبت‌نام مستقیم
-                </Link>
-              </div>
             </div>
           </aside>
         </div>
