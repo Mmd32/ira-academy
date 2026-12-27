@@ -61,13 +61,17 @@ export default function ProgramsPage() {
   const modelTitleById = new Map(programModels.map((m) => [m.id, m.title]));
   const searchableCourses: SearchableCourse[] = visibleCourses.map((c) => {
     const d = resolveCourseDetails(c.id, c.blurb, c.audience, c.details);
+    const topics = [
+      ...d.syllabus.map((m) => m.title),
+      ...d.syllabus.flatMap((m) => m.items),
+    ];
     const keywords = [
       d.badge ?? '',
       d.about,
       d.format,
       ...d.audiences,
       ...d.goals,
-      ...d.syllabus.flatMap((m) => [m.title, ...m.items]),
+      ...topics,
     ].join(' ');
     return {
       id: c.id,
@@ -78,6 +82,7 @@ export default function ProgramsPage() {
       hours: c.hours,
       modelLabel: modelTitleById.get(c.model) ?? 'دوره‌های استاندارد',
       keywords,
+      topics,
     };
   });
 
